@@ -1030,8 +1030,8 @@
         "zh": "Puzzling-Bench 作者用 254 道谜题检查训练数据重叠，覆盖九个受测模型中的六个"
       },
       "summary": {
-        "en": "The authors collected 23,777 puzzles from Puzzling Stack Exchange. Each comes with the answer its author accepted, the author's hints and the date the puzzle was posted.",
-        "zh": "作者从 Puzzling Stack Exchange 收集了 23,777 道谜题。每道题都附有出题人认可的答案、出题人给的提示和发帖日期。"
+        "en": "The authors collected 23,777 puzzles from Puzzling Stack Exchange. Each has an answer its author accepted and a posting date; 20% have at least one hint from the author.",
+        "zh": "作者从 Puzzling Stack Exchange 收集了 23,777 道谜题。每道题都有出题人认可的答案和发帖日期，其中 20% 附有至少一条出题人给的提示。"
       },
       "takeaway": {
         "en": "The 254 puzzles were posted after the training cutoff for six models, including the best performer. The authors do not establish that those puzzles also postdate the other three models’ cutoffs.",
