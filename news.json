@@ -1019,6 +1019,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "puzzling-bench-training-cutoff-check",
+      "date": "2026-11-26",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Puzzling-Bench authors use 254 puzzles to check for training-data overlap in six of nine tested models",
+        "zh": "Puzzling-Bench 作者用 254 道谜题检查训练数据重叠，覆盖九个受测模型中的六个"
+      },
+      "summary": {
+        "en": "The authors collected 23,777 puzzles from Puzzling Stack Exchange. Each comes with the answer its author accepted, the author's hints and the date the puzzle was posted.",
+        "zh": "作者从 Puzzling Stack Exchange 收集了 23,777 道谜题。每道题都附有出题人认可的答案、出题人给的提示和发帖日期。"
+      },
+      "takeaway": {
+        "en": "The 254 puzzles were posted after the training cutoff for six models, including the best performer. The authors do not establish that those puzzles also postdate the other three models’ cutoffs.",
+        "zh": "这 254 道题的发帖时间晚于六个模型的训练数据截止日期，其中包括表现最好的模型。作者并未证实这些题的发帖时间也晚于另外三个模型的截止日期。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2611.34331",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
