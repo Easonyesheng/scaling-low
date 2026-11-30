@@ -63,17 +63,46 @@ def parse(xml,label,today,canon):
                          'title':title[:240],'excerpt':facts[:760]})
     return rows
 
+def parse_arxiv_list(data,label,today,canon):
+    # Use the public announcement date (the same date basis as the RSS).
+    html=data.decode('utf-8')
+    header=re.search(r'<h3>Showing new listings for ([^<]{1,48})</h3>',html)
+    if not header:
+        raise ValueError('arxiv_list_heading_missing')
+    # arXiv uses an English month name.
+    published=dt.datetime.strptime(header[1],'%A, %d %B %Y').date()
+    if not 0<=(today-published).days<=4:
+        return []
+    first=re.search(r'<h3>New submissions \(showing [^<]{1,70}\)</h3>(.*?)(?=<h3>|</dl>)',html,re.S)
+    if not first:
+        return []
+    rows=[]
+    for material in re.finditer(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>',first[1],re.S):
+        raw=re.search(r'href\s*=\s*["\'](/abs/\d{4}\.\d{5})["\']',material[1])
+        title=re.search(r'<div class=["\']list-title mathjax["\']>\s*<span[^>]*>Title:</span>(.*?)</div>',material[2],re.S)
+        abstract=re.search(r'<p class=["\']mathjax["\']>(.*?)</p>',material[2],re.S)
+        if not (raw and title and abstract):
+            continue
+        url=canon('https://arxiv.org'+raw[1])
+        headline,facts=clean(title[1]),clean(abstract[1])
+        snippet=headline+' '+facts
+        if url and RISK.search(snippet) and TOPIC.search(snippet) and not BLOCK.search(snippet):
+            rows.append({'source':label,'url':url,'date':published.isoformat(),
+                         'title':headline[:240],'excerpt':facts[:760]})
+    return rows
+
+
 def collect(today,canon,feeds=FEEDS):
-    def get(item):
+    def get(item, listing=False):
         label,url=item
-        req=urllib.request.Request(url,headers={'Accept':'application/rss+xml, application/atom+xml, text/xml, application/xml',
+        req=urllib.request.Request(url,headers={'Accept':('text/html' if listing else 'application/rss+xml, application/atom+xml, text/xml, application/xml'),
                                                  'Accept-Encoding':'identity','User-Agent':'ScalingLowFeedReader/1.0'})
         opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
         try:
             with opener.open(req,timeout=10) as res:
                 data=res.read(2_000_001)
             if len(data)>2_000_000: return False,[]
-            return True,parse(data,label,today,canon)
+            return True,(parse_arxiv_list if listing else parse)(data,label,today,canon)
         except (OSError,ValueError,ET.ParseError): return False,[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(feeds)) as pool:
         results=list(pool.map(get,feeds))
@@ -81,6 +110,15 @@ def collect(today,canon,feeds=FEEDS):
     for ok,items in results:
         for a in items:
             unique.setdefault(a['url'],a)
+    if not unique and feeds == FEEDS:
+        fallback=[('arXiv '+cat,'https://arxiv.org/list/'+cat+'/new') for cat in ('cs.AI','cs.CL')]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            extra=list(pool.map(lambda item:get(item,listing=True),fallback))
+        print(f'Usable arXiv backup listings: {sum(ok for ok,_ in extra)}.',flush=True)
+        results.extend(extra)
+        for ok,items in extra:
+            for a in items:
+                unique.setdefault(a['url'],a)
     return sum(ok for ok,_ in results),list(unique.values())
 
 def select(query,rows):

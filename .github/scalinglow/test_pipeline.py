@@ -9,7 +9,7 @@ import unittest
 
 from daily import canonical, editorial_guide, editorial_prompt, validate, KINDS, bind_source_labels, apply_model_settings, make_patch, DSH_MODEL_PROFILE
 from publish import append
-from official_feeds import parse
+from official_feeds import parse, parse_arxiv_list
 
 ROOT = Path(__file__).resolve().parents[2]
 TODAY = date(2026, 11, 24)
@@ -70,6 +70,24 @@ class Pipeline(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'not_a_feed'):
             parse(b'<html><title>Access error</title></html>', 'NIST', TODAY, canonical)
         self.assertEqual(parse(b'<rss><channel></channel></rss>', 'NIST', TODAY, canonical), [])
+
+    def test_arxiv_listing_fallback_preserves_announcement_date_and_scope(self):
+        sample = b'''<h3>Showing new listings for Monday, 23 November 2026</h3>
+        <dl id='articles'><h3>New submissions (showing 1 of 1 entries)</h3>
+        <dt><a href ="/abs/2611.12345">paper</a></dt><dd>
+        <div class='list-title mathjax'><span class='descriptor'>Title:</span>AI reliability</div>
+        <p class='mathjax'>The study evaluates language model reliability.</p></dd>
+        <h3>Cross-lists</h3>
+        <dt><a href="/abs/2611.99999">paper</a></dt><dd>
+        <div class='list-title mathjax'><span class='descriptor'>Title:</span>AI reliability</div>
+        <p class='mathjax'>This model has an audit.</p></dd>
+        </dl>'''
+        rows = parse_arxiv_list(sample, 'arXiv cs.AI', TODAY, canonical)
+        self.assertEqual([(x['url'], x['date']) for x in rows],
+                         [('https://arxiv.org/abs/2611.12345', '2026-11-23')])
+        self.assertEqual(parse_arxiv_list(sample, 'arXiv cs.AI', date(2026, 11, 28), canonical), [])
+        with self.assertRaises(ValueError):
+            parse_arxiv_list(b'<html>Access error</html>', 'arXiv cs.AI', TODAY, canonical)
 
     def test_registry_labels_keep_names_like_arxiv_publishable(self):
         url = 'https://arxiv.org/abs/2611.12345'
