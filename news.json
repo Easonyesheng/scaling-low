@@ -1044,6 +1044,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "skillsbench-grader-dependent-gains",
+      "date": "2026-11-26",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "SkillsBench audit authors report that on two tasks, the measured gain from agent skills depended on the grader",
+        "zh": "SkillsBench 审计作者报告：两项任务中，给编程智能体加上技能能提分多少，取决于评分程序"
+      },
+      "summary": {
+        "en": "The authors audited the benchmark’s source code and analyzed 7,554 public trials. They verified the two grader-dependent cases in controlled checks and found a gap in how a third task was defined for scoring. Across those three tasks, adding skills raised the measured pass rate by an average of 74.6 percentage points.",
+        "zh": "作者审查了基准测试的源代码，分析了 7,554 次公开试验，并通过对照检查验证了上述两例。他们还发现，第三项任务的评分标准定义不完整。在这三项任务上，加入技能后，测得的通过率平均提高了 74.6 个百分点。"
+      },
+      "takeaway": {
+        "en": "Later studies have used task-level gains to decide when to load a skill or drop it. The audit shows why that decision can hinge on how a task is scored, not just on what the agent can do.",
+        "zh": "后续研究已用单项任务的提分幅度来判断何时加载或弃用一项技能。审计结果说明，这种取舍可能不仅取决于智能体能做什么，还取决于任务怎么评分。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2611.33943",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
