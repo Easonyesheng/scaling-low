@@ -1069,6 +1069,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "diffusion-decoding-rankings-shift-with-prompt-template",
+      "date": "2026-11-30",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Changing the prompt template changed how decoding methods ranked in diffusion language model tests, authors report",
+        "zh": "作者报告：换个提示词模板，扩散语言模型测试中解码方法的排名也变了"
+      },
+      "summary": {
+        "en": "The authors compared existing decoding methods across evaluation protocols to investigate why earlier studies reported inconsistent benchmark results under seemingly identical conditions. They found that the performance gains depended strongly on the prompt.",
+        "zh": "此前研究在看似相同的条件下得出了不一致的基准测试结果。为查明原因，作者在多种评测方案下比较了现有解码方法，发现性能提升的幅度很大程度上取决于提示词。"
+      },
+      "takeaway": {
+        "en": "A lead on one prompt template does not establish that the same decoding method will stay ahead on another.",
+        "zh": "一种解码方法在某个模板下领先，不代表换个模板后它仍会领先。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2606.29228",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
