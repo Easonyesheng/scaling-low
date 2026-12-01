@@ -1094,6 +1094,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "lease-answers-can-cite-inapplicable-law",
+      "date": "2026-12-01",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "A model’s lease explanation can look right even when the law it relies on doesn’t apply, authors warn",
+        "zh": "模型解读租约，答案看似正确，依据的法律却可能不适用，作者提醒"
+      },
+      "summary": {
+        "en": "The authors use 2,000 questions about residential tenancy in New South Wales to evaluate three things separately: whether the answer is legally correct, whether the evidence supports it and whether it was safe to answer at all. They set explicit criteria for which errors count as serious failures.",
+        "zh": "作者用 2,000 道关于新南威尔士州住宅租赁的问题，分别评估三点：答案在法律上是否正确、证据是否支持答案，以及作答本身是否安全。作者还明确界定了哪些错误算作严重失误。"
+      },
+      "takeaway": {
+        "en": "The authors caution that scoring only the conclusion can give a model credit even when it should not have answered.",
+        "zh": "作者提醒，只按结论打分，模型即使在本不该作答时给出答案，也可能得分。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2611.35494",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
