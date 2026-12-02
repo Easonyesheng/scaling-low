@@ -1119,6 +1119,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "revguard-injected-faults-blocked-at-commit",
+      "date": "2026-12-01",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "No injected fault reached a commit in 144 LaTeX editing tests, RevGuard authors report",
+        "zh": "RevGuard 作者报告：在 144 次 LaTeX 编辑测试中，注入的故障均未进入最终提交"
+      },
+      "summary": {
+        "en": "RevGuard binds each edit contract to a specific document version and commits only the exact state shown in the preview. The authors tested it on licensed LaTeX repositories that could be compiled.",
+        "zh": "RevGuard 将每份编辑合约绑定到特定文档版本，只提交与预览完全一致的状态。作者使用有许可、可编译的 LaTeX 仓库进行了测试。"
+      },
+      "takeaway": {
+        "en": "Blocking a faulty commit does not establish that the agent made the requested edit. The authors assess commit safety separately from task utility.",
+        "zh": "拦住有故障的提交，不代表智能体完成了用户要求的修改。作者将提交是否安全与编辑结果是否有用分开评估。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2611.40161",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
