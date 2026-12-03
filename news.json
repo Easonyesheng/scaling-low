@@ -1144,6 +1144,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "rbiobench-clinical-task-crashes",
+      "date": "2026-12-03",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Most clinical-task crashes in RBioBench came from R code that used nonexistent functions or arguments, authors report",
+        "zh": "RBioBench 作者报告：临床任务测试中，R 代码崩溃多因调用了不存在的函数或传入了不存在的参数"
+      },
+      "summary": {
+        "en": "The authors evaluated models directly on 296 biomedical R tasks from Bioconductor and Pharmaverse. The best-performing model passed 55.4% of the tasks.",
+        "zh": "作者用来自 Bioconductor 和 Pharmaverse 的 296 项生物医学 R 编程任务直接评测模型。表现最好的模型通过了其中 55.4% 的任务。"
+      },
+      "takeaway": {
+        "en": "A crash is visible; a wrong result can look plausible. RBioBench checks outputs against hidden reference results to distinguish code that fails to run from code that runs but gives the wrong answer.",
+        "zh": "代码崩溃容易察觉，算错的结果却可能看似合理。RBioBench 用隐藏的参考结果核对输出，把跑不起来的代码和跑得通却算错的代码区分开来。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.02482",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
