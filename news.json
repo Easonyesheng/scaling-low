@@ -1194,6 +1194,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "opensandbox-cancelled-creates-retain-containers",
+      "date": "2026-12-04",
+      "topic": "infrastructure",
+      "kind": "research",
+      "title": {
+        "en": "In OpenSandbox tests, all six containers were still present 30 seconds after their creation requests were cancelled, authors report",
+        "zh": "作者报告：在 OpenSandbox 测试中，创建请求取消后，六个容器过了 30 秒仍在"
+      },
+      "summary": {
+        "en": "In the controlled Docker study, all six cancellations came after the backend accepted the request but before it returned a container ID. In all 12 control trials, which tested normal destruction or deletion with a known ID, the SDK issued a deletion request and the container was absent at the first check after the call returned.",
+        "zh": "在这项 Docker 对照实验中，六次取消都发生在后端接受请求之后、返回容器 ID 之前。另有 12 次对照试验，涵盖正常销毁和已知 ID 的删除操作；SDK 均发出了删除请求，调用返回后首次检查时，容器均已不存在。"
+      },
+      "takeaway": {
+        "en": "In this cancellation window, the caller cannot treat a cancelled request as confirmation that the backend has reclaimed the container.",
+        "zh": "在这个时间窗口内，调用方不能把请求已取消当作后端已回收容器的凭据。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.04803",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
