@@ -1219,6 +1219,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "plaideval-unsolvable-instructions-rare",
+      "date": "2026-12-04",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Across 11 instruction-following benchmarks, PLAIDEval authors found almost no instructions that were impossible to satisfy",
+        "zh": "PLAIDEval 作者梳理了 11 项指令遵循评测，发现其中几乎没有无法完成的指令"
+      },
+      "summary": {
+        "en": "The authors also found few instructions that explicitly called for reasoning or included examples in the prompt. Their new benchmark has 1,450 items across five sets, including one for unsolvable instructions.",
+        "zh": "作者还发现，明确要求推理或在提示中给出示例的指令也很少。他们设计的新评测共 1,450 道题，分为五组，其中一组专门收录无法完成的指令。"
+      },
+      "takeaway": {
+        "en": "The authors caution that scores are hard to compare across benchmarks: the constraints tested differ, as do the rules for scoring an answer.",
+        "zh": "作者指出，不同评测的分数很难直接比较：它们考查的约束条件不同，给答案打分的规则也不同。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.06258",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
