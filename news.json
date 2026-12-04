@@ -1169,6 +1169,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "qwen-math-weight-edit-nonthinking-baseline",
+      "date": "2026-12-04",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Unedited Qwen scored 43.4% on MATH-500 with thinking off, close to the edited model’s 48.1% with thinking on, authors report",
+        "zh": "复测作者报告：不改权重，Qwen 关闭思考模式后在 MATH-500 上答对 43.4%，接近改权重后开启思考模式的 48.1%"
+      },
+      "summary": {
+        "en": "In a preregistered test of Qwen3.5-0.8B, the authors reproduced both scores MIT CSAIL researchers had reported with thinking on: 7.9% accuracy before the weight edit and 48.1% after it. Under the model card’s non-thinking benchmark configuration, the unedited model closed 82% of that accuracy gap.",
+        "zh": "在对 Qwen3.5-0.8B 的预注册测试中，作者复现了麻省理工学院 CSAIL 研究人员报告的两项成绩：开启思考模式时，修改权重前的正确率为 7.9%，修改后为 48.1%。改用模型卡列出的非思考模式评测配置，未修改权重的模型就缩小了这一差距的 82%。"
+      },
+      "takeaway": {
+        "en": "The original evaluation did not report a score for Qwen’s default mode, which has thinking off. Its gain from editing weights was measured against the much lower thinking-on baseline.",
+        "zh": "原评测没有报告 Qwen 在默认模式下的成绩，而该模式不开启思考。原评测所报的权重修改收益，是相对于分数低得多的思考模式基线而言的。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.05890",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
