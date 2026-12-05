@@ -1244,6 +1244,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "ssu-bench-safety-errors-after-perception",
+      "date": "2026-12-04",
+      "topic": "misuse",
+      "kind": "research",
+      "title": {
+        "en": "Most safety errors in tests of three vision-language models came after the model saw the hazard, authors report",
+        "zh": "作者报告：在三款视觉语言模型的测试中，多数安全误判发生在模型已看见危险线索之后"
+      },
+      "summary": {
+        "en": "SSU-Bench pairs a safe input with an unsafe one by changing just one word in the request or one small region of the image. For image edits, a separate question checks whether the model noticed the change. The authors tested Qwen2.5-VL-32B, InternVL3-8B and Gemma-3-12B.",
+        "zh": "SSU-Bench 只改请求中的一个词，或只改图像中的一小块区域，让一对输入一个安全、一个不安全。对有改动的图像，作者另设一题，检查模型是否看出了变化。受测模型为 Qwen2.5-VL-32B、InternVL3-8B 和 Gemma-3-12B。"
+      },
+      "takeaway": {
+        "en": "An image and a request can each be harmless on their own. Noticing the visual detail is not the same as judging whether the request is safe in light of it.",
+        "zh": "图像和请求分开看都可能无害。模型能看出图像细节，不等于它能结合这个细节判断请求是否安全。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2610.07514",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
