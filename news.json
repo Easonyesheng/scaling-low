@@ -1269,6 +1269,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "momentic-tests-adapt-as-products-change",
+      "date": "2026-12-02",
+      "topic": "reliability",
+      "kind": "company",
+      "title": {
+        "en": "Momentic builds tests that adapt as software changes, OpenAI says",
+        "zh": "OpenAI 称，Momentic 开发的测试能随软件变化而调整"
+      },
+      "summary": {
+        "en": "OpenAI says Momentic’s agents use GPT-6.2 Sol and GPT-6 Luna to test workflows, look for bugs in apps and diagnose test failures.",
+        "zh": "OpenAI 称，Momentic 的智能体使用 GPT-6.2 Sol 和 GPT-6 Luna 测试工作流程、查找应用缺陷并诊断测试失败的原因。"
+      },
+      "takeaway": {
+        "en": "OpenAI describes how the tests adapt but does not say how often they still catch bugs after the software changes.",
+        "zh": "OpenAI 称这些测试能随软件变化而调整，但未说明软件改动后，测试仍能检出缺陷的比例。"
+      },
+      "source": {
+        "url": "https://openai.com/business/customer-stories/momentic",
+        "label": {
+          "en": "OpenAI",
+          "zh": "OpenAI 官方资讯"
+        }
+      }
     }
   ]
 }
