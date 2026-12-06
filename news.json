@@ -1294,6 +1294,31 @@
           "zh": "OpenAI 官方资讯"
         }
       }
+    },
+    {
+      "id": "verifiable-rewards-agent-wins-reasoning-traces",
+      "date": "2026-12-04",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "With verifiable rewards, agents won more often in tests, but their written reasoning wasn’t necessarily more reliable, authors report",
+        "zh": "作者报告：用可验证奖励训练后，智能体在测试中赢得更多，但写出的推理未必更可靠"
+      },
+      "summary": {
+        "en": "The authors evaluated the reasoning that interactive agents produced across turns during reinforcement learning. One criterion was whether each turn’s reasoning reflected what the agent could observe at that point.",
+        "zh": "作者在强化学习过程中评估了交互式智能体逐轮写出的推理。一项标准是：每轮推理是否有智能体当时能观察到的信息作为依据。"
+      },
+      "takeaway": {
+        "en": "For an auditor using a reasoning trace to follow an interaction, the final outcome alone cannot show whether the agent accurately tracked what happened along the way.",
+        "zh": "审查者若靠推理记录了解交互过程，单看最终结果，无法判断智能体是否准确记录了途中发生的事。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.06002",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
