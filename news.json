@@ -1344,6 +1344,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "scientific-document-qa-right-answer-wrong-reasoning",
+      "date": "2026-12-07",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Models answering questions about scientific pages often get the answer right through faulty reasoning, SciGround authors report",
+        "zh": "SciGround 作者称：模型看论文页面答题，常常推理有错，答案却对了"
+      },
+      "summary": {
+        "en": "The authors say scientific document question-answering models are trained on the final answer alone. Their proposed method, SciGround, pairs each question with the relevant page regions, criteria for assessing reasoning from those regions, and a reference answer.",
+        "zh": "作者称，科学文档视觉问答模型的训练只看最终答案。他们提出的 SciGround 方法为每道题标出相关页面区域，列出评判模型如何依据这些区域推理的标准，并给出参考答案。"
+      },
+      "takeaway": {
+        "en": "Matching the reference answer does not establish that the model looked at the right part of the page or interpreted it correctly.",
+        "zh": "答案与参考答案一致，并不能证明模型看对了页面位置，也不能证明它读懂了那里的证据。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.07027",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
