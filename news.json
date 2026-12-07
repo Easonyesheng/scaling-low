@@ -1319,6 +1319,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "program-search-half-of-tasks-cannot-rank-methods",
+      "date": "2026-12-04",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Half of 20 test tasks could not rank seven AI program search methods, authors report",
+        "zh": "作者报告：比较七种 AI 程序搜索方法时，20 项测试任务中有一半分不出高下"
+      },
+      "summary": {
+        "en": "The authors evaluated seven search methods and nine language models from three families on tasks spanning six domains. They varied the compute budget and scored all runs in the same environment.",
+        "zh": "作者在六个领域的任务上评估了七种搜索方法和来自三个模型家族的九个语言模型。他们改变计算预算，并在同一环境中为所有运行结果评分。"
+      },
+      "takeaway": {
+        "en": "Even some popular tasks were too saturated to distinguish the methods. On those tasks, the scores could not show which search method was better.",
+        "zh": "连一些常用任务的得分也已饱和。仅凭这些任务的分数，无法判断哪种搜索方法更好。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.04951",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
