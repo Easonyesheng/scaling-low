@@ -1369,6 +1369,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "nafnet-gopro-scores-vary-by-test-setting",
+      "date": "2026-12-08",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Changing one test setting moved NAFNet-64’s GoPro deblurring score from 33.08 to 33.71 dB with the same weights, authors report",
+        "zh": "作者报告：NAFNet-64 权重不变，只改一项测试设置，GoPro 去模糊得分就从 33.08 dB 升至 33.71 dB"
+      },
+      "summary": {
+        "en": "The authors evaluated 105 motion deblurring methods on eight test sets under a common protocol, using each method’s original code and released weights.",
+        "zh": "作者采用统一的评测流程，用各方法的原始代码和已发布权重，在八个测试集上评测了 105 种运动去模糊方法。"
+      },
+      "takeaway": {
+        "en": "The authors note that papers also differ in which frames they test, which input variants they use and which GPUs they run on. A higher reported score alone does not establish that the method is better.",
+        "zh": "作者指出，不同论文选取的测试帧、使用的输入版本和 GPU 也有差异。仅凭论文报告的分数更高，不能断定方法更好。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.10878",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
