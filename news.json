@@ -1394,6 +1394,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "longavcap-video-captioning-beyond-short-clips",
+      "date": "2026-12-08",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Most dense video captioning benchmarks use clips under 5 minutes. LongAVCap-Bench averages 35.7 minutes per video, its authors report",
+        "zh": "LongAVCap-Bench 作者称：多数视听视频密集描述评测用不到5分钟的短片，新基准的视频平均长35.7分钟"
+      },
+      "summary": {
+        "en": "The authors report that LongAVCap-Bench contains 260 videos with human-verified checklists. It scores how much content the captions cover and how coherently the descriptions fit together.",
+        "zh": "作者报告，LongAVCap-Bench 收录了260段视频，配有经人工核验的检查清单。评测分别衡量生成的描述覆盖了多少内容，以及这些描述连起来是否通顺连贯。"
+      },
+      "takeaway": {
+        "en": "The authors identify a gap in short-clip tests: they do not systematically assess whether captions keep up with visual and audio events throughout a long video.",
+        "zh": "作者指出，短片测试留下了一个空白：它们没有系统检验模型生成的描述能否从头到尾跟上长视频中画面和声音的变化。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.10902",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
