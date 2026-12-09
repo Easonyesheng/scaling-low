@@ -337,7 +337,7 @@
     const readout = bindLab();
     let entries = [], state = 'loading', topic = 'all';
     const tr = (en, zh) => language === 'zh' ? zh : en;
-    const kinds = {report:['Report','报告'], proposal:['Proposal','提案'], research:['Research','研究'], company:['Company disclosure','企业披露'], analysis:['Claim check','标题核查']};
+    const kinds = {report:['Report','报告'], proposal:['Proposal','提案'], research:['Research','研究'], company:['Company disclosure','企业披露'], analysis:['Claim check','标题核查'], opinion:['Opinion','观点']};
     const verdicts = {scope:['Scope check','限定范围'], unsupported:['Not established','证据未到'], verified:['Verified with context','确认及补充']};
     const openEntries = new Set();
     const nonEmpty = v => typeof v === 'string' && v.trim();
@@ -362,6 +362,7 @@
       status.textContent = state === 'loading' ? tr('Loading news…','正在加载情报…') : state === 'error' ? tr('No readable news data available.','无法读取有效新闻数据。') : !visible.length ? tr('No entries for this topic.','本主题暂无情报。') : tr(`${visible.length} entries`, `共 ${visible.length} 篇`);
       for (const e of visible) {
         const check = e.kind === 'analysis' ? e.analysis : null;
+        const opinion = e.kind === 'opinion';
         const article = node(list,'article','',check ? 'note is-check' : 'note');
         article.id = (check ? 'case-' : 'news-') + e.id;
         const meta = node(article,'div','','dateline');
@@ -380,7 +381,7 @@
           if (details.open) openEntries.add(article.id);
           else openEntries.delete(article.id);
         });
-        node(details,'summary',tr('Evidence & context','展开证据与解读'));
+        node(details,'summary',opinion ? tr('Read the opinion','阅读全文') : tr('Evidence & context','展开证据与解读'));
         const copy = node(details,'div','','detail-copy');
         if (check) {
           const strip = node(copy,'div','','fact-meta check-meta');
@@ -388,9 +389,10 @@
           if (nonEmpty(check.metric)) node(strip,'span',check.metric,'fact-metric');
           node(copy,'p',tr('The original claim: ','原报道主张：') + check.claim[language],'fact-claim');
         }
-        node(copy,'p',tr('What the evidence supports: ','证据支持到哪一步：') + e.takeaway[language],'watch');
+        if (opinion) for (const paragraph of e.body) node(copy,'p',paragraph[language]);
+        node(copy,'p',(opinion ? '' : tr('What the evidence supports: ','证据支持到哪一步：')) + e.takeaway[language],'watch');
         const links = node(copy,'div','','sources detail-sources');
-        const references = check ? [check.coverage,e.source,...check.otherSources] : [e.source];
+        const references = check ? [check.coverage,e.source,...check.otherSources] : opinion ? [e.source,...e.references] : [e.source];
         for (const source of references) node(links,'a',source.label[language]).href = source.url;
         node(links,'a',tr('Link to this item','本条链接')).href = '#' + article.id;
       }
@@ -445,6 +447,7 @@
             const a = e.analysis;
             if (!a || !Object.hasOwn(verdicts,a.verdict) || !bilingual(a.claim) || !goodLink(a.coverage) || !Array.isArray(a.otherSources) || !a.otherSources.every(goodLink)) return false;
           }
+          if (e.kind === 'opinion' && (!Array.isArray(e.body) || !e.body.length || !e.body.every(bilingual) || !Array.isArray(e.references) || !e.references.every(goodLink))) return false;
           try {
             const url = new URL(e.source.url);
             if (url.protocol !== 'https:' || url.username || url.password || new Date(e.date).toISOString().slice(0,10) !== e.date) return false;

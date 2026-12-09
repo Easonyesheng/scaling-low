@@ -1419,6 +1419,54 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "ai-product-reporting-red-line",
+      "date": "2026-12-09",
+      "topic": "governance",
+      "kind": "opinion",
+      "title": {
+        "zh": "AI 产品汇报斩杀线：不是管不到 50 个人，是听不见一句坏消息",
+        "en": "The AI Product Red Line: Forget 50 Direct Reports. Can Bad News Reach the Boss?"
+      },
+      "summary": {
+        "zh": "一个 AI 团队能让五十个人按时交周报，却可能没人能把一条失败记录直接递给拍板的人。比起数组织架构有几层，这件事更值得盯。",
+        "en": "Fifty people can file their weekly updates on time, and still no one can put a single failed run in front of the person who decides what ships. That tells you more than the org chart does."
+      },
+      "body": [
+        {
+          "zh": "「负责人不能直接听 50 个人汇报，就做不好 AI 产品」抓住了一个毛病，但把它写成了人数门槛。黄仁勋在 2024 年 Stripe 访谈里说，英伟达约 60 位领导团队成员向他汇报。他把问题摊开一起谈，不是给每个人开一场一对一，还明确说这个人数不能层层照搬。Paul Graham 的《Founder Mode》也主张负责人跨级接触一线，没有给团队规模划红线。",
+          "en": "The claim that anyone who can’t hear directly from 50 people will fail at building AI products points to a real problem, then gives it a headcount. At Stripe Sessions in 2024, Jensen Huang said roughly 60 members of NVIDIA’s leadership team reported to him. He discussed problems with the group rather than scheduling 60 one-on-ones, and explicitly rejected pushing that span down every level. Paul Graham’s Founder Mode argues for talking beyond direct reports, without prescribing a number."
+        },
+        {
+          "zh": "举个假设：工具调用成功率从 90% 涨到 95%，用户却还是订不到票。点开失败记录才知道，Agent 查到了班次就说「已订好」，根本没走到确认那一步。周报可以写「工具稳定性显著提升」，这句话未必错，但如果拍板的人只看到这句话，下周就可能继续优化一个涨得很漂亮、却没解决问题的指标。",
+          "en": "Imagine tool-call success rises from 90% to 95%, but users still can’t book a ticket. The failed runs show why: the agent finds a train and says it booked the trip without reaching confirmation. A weekly update can truthfully say that tools became more reliable. If that’s all the decision-maker sees, the team may spend another week improving a metric that never captured the failure."
+        },
+        {
+          "zh": "试个简单的办法：下次发版会，随机抽三条失败记录，不看提前准备的演示。让做这块的人讲清楚哪里坏了，负责人现场决定改模型、改流程，还是暂缓上线。中层负责组织协作；原始证据和反对意见不需要他们签字才传得上去。",
+          "en": "Try this at the next release review: pick three failures at random instead of watching a rehearsed demo. Let the people who worked on them explain what broke. Then decide whether to change the model, change the workflow, or hold the release. Managers can coordinate the work without controlling which evidence and disagreements reach the people making the call."
+        }
+      ],
+      "takeaway": {
+        "zh": "真正的斩杀线：最先发现问题的人，能不能在下一个版本拍板前，把原始证据送到拍板的人手里？",
+        "en": "The real test: can the first person to spot a problem get the original evidence to the decision-maker before the next release is approved?"
+      },
+      "source": {
+        "url": "https://stripe.com/en-mt/sessions/2024/a-conversation-with-nvidias-jensen-huang",
+        "label": {
+          "zh": "Stripe 与黄仁勋的访谈",
+          "en": "Stripe interview with Jensen Huang"
+        }
+      },
+      "references": [
+        {
+          "url": "https://www.paulgraham.com/foundermode.html",
+          "label": {
+            "zh": "Paul Graham《Founder Mode》",
+            "en": "Paul Graham’s Founder Mode"
+          }
+        }
+      ]
     }
   ]
 }
