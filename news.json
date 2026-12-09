@@ -1467,6 +1467,31 @@
           }
         }
       ]
+    },
+    {
+      "id": "bridge-bias-errors-formal-informal-text",
+      "date": "2026-12-09",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "All eight models tested missed harmful bias in formal text but overflagged neutral informal text, BRIDGE authors report",
+        "zh": "BRIDGE 作者报告：八个受测模型都漏报正式文本中的有害偏见，却把中性的非正式文本误判为有害"
+      },
+      "summary": {
+        "en": "The authors compared bias detection across formal and informal writing. Every model showed the same shift in error direction: too few flags for harmful bias in formal writing and too many for neutral language in informal writing.",
+        "zh": "作者比较了模型在正式和非正式文本中识别偏见的表现。八个模型的错误方向都随文体而变：对正式文本中的有害偏见报得太少，对非正式文本中的中性表达报得太多。"
+      },
+      "takeaway": {
+        "en": "The authors point to a mismatch: bias benchmarks rely heavily on informal, synthetic, crowdsourced or social-media-style text, while the institutional writing models are asked to assess is often formal and policy-oriented.",
+        "zh": "作者指出，偏见评测的用料与机构场景并不匹配：现有评测多用非正式文本、合成文本、众包文本或社交媒体风格的文本，而机构交给模型评估的往往是措辞正式的政策类文本。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.12091",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
