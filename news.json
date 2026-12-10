@@ -1492,6 +1492,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "math-benchmark-failed-once-token-budget",
+      "date": "2026-12-10",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "On math problems they failed once at 4k tokens, two reasoning models scored 41–45% at 8k, authors report",
+        "zh": "作者报告：两款推理模型在 4k token 预算下没做出来的数学题，换到 8k 重做，正确率达 41%–45%"
+      },
+      "summary": {
+        "en": "The authors tested a common way to build a hard benchmark: keep only problems a reference model fails. Across four open-weight models tested on mixed pools of math problems, fresh attempts scored 15–24% on problems kept after one failure and 4–5% on those kept after four failures.",
+        "zh": "作者检验了一种常见的难题筛选法：只保留参考模型没做出来的题。在混合数学题库中，四款开放权重模型重做各自失败过一次的题，正确率为 15%–24%；只保留各自失败过四次的题，重做正确率为 4%–5%。"
+      },
+      "takeaway": {
+        "en": "At token budgets of 4k–8k, most failures were answers cut short. A single failed attempt is therefore weak evidence that the model finds the problem hard, especially if evaluation allows a longer answer than screening did.",
+        "zh": "在 4k 至 8k token 的预算下，多数失败是因为回答被截断。仅凭一次失败，很难判定题目对模型确实难，尤其是当正式评测允许的回答比筛题时更长。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.14233",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
