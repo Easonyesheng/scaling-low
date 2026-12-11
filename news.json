@@ -1517,6 +1517,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "pmoi-bench-user-claims-beyond-evidence",
+      "date": "2026-12-10",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "In a personalization test, 35% to 49% of each model’s claims about users went beyond the evidence, PMOI Bench authors report",
+        "zh": "PMOI Bench 作者报告：个性化测试中，各模型对用户的判断有 35% 至 49% 超出了证据范围"
+      },
+      "summary": {
+        "en": "The authors tested 12 models from seven families on six personalization tasks using 150 personas. They report that, across 143,616 judged claims, the average rate of over-inference was 41.6%.",
+        "zh": "作者用 150 个用户角色，在六项个性化任务中测试了七个模型家族的 12 个模型。作者报告，共有 143,616 条关于用户的判断接受评估，过度推断的平均比例为 41.6%。"
+      },
+      "takeaway": {
+        "en": "A lower self-reported rate did not mean fewer unsupported inferences: the authors report a negative correlation between self-reported and externally judged over-inference rates in the test.",
+        "zh": "模型自报的过度推断越少，不代表它越少作出证据不足的判断。作者报告，在这项测试中，自报过度推断率与外部评估得出的过度推断率呈负相关。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2608.04570",
+        "label": {
+          "en": "arXiv cs.CL",
+          "zh": "arXiv 计算语言学"
+        }
+      }
     }
   ]
 }
