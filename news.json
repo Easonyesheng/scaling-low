@@ -1542,6 +1542,31 @@
           "zh": "arXiv 计算语言学"
         }
       }
+    },
+    {
+      "id": "ad-ranking-surrogates-prediction-versus-optimizer-ranking",
+      "date": "2026-12-11",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "In ad-ranking tests, tree models predicted scores best but did not reliably reproduce which optimizer won, authors report",
+        "zh": "作者报告：在广告排序测试中，树模型预测得分最准，却未能稳定复现哪种优化方法胜出"
+      },
+      "summary": {
+        "en": "Using 585 datasets from industrial ad-ranking trials, the authors fitted nine models as substitutes for costly direct evaluations. They checked whether each model reproduced the advantage that Bayesian optimization held over random search in direct tests.",
+        "zh": "作者用工业广告排序调优试验的585个数据集拟合了九种模型，用来替代成本高昂的直接评测。他们逐一检验：在直接评测中，贝叶斯优化优于随机搜索；换用替代模型后，这一优势是否仍然可见。"
+      },
+      "takeaway": {
+        "en": "If the benchmark is meant to choose between optimizers, prediction accuracy on held-out data is not enough. The relevant check is whether the surrogate preserves their order under direct evaluation.",
+        "zh": "如果评测是为了挑选优化方法，只看模型在留出数据上预测得准不准还不够。关键要检验的是，替代模型能否保留直接评测得出的优劣顺序。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.15966",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
