@@ -1567,6 +1567,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "evidencequest-numeric-grader-human-agreement",
+      "date": "2026-12-12",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "Without an LLM judge, EvidenceQuest’s grader matched human reviewers on 99.0% of 300 audited numeric answers, authors report",
+        "zh": "EvidenceQuest 作者报告：不用大模型当裁判，按规则给 300 个数值答案判分，结果与人工复核的一致率为 99.0%"
+      },
+      "summary": {
+        "en": "The authors built 120 Brazilian Portuguese tasks for web agents using chains of evidence from public sources. They filtered tasks with closed-book tests and scored numeric answers using fixed rules.",
+        "zh": "作者用公开来源中的证据链编制了 120 项巴西葡萄牙语网页智能体任务，通过闭卷测试筛选任务，并按固定规则给数值答案判分。"
+      },
+      "takeaway": {
+        "en": "The agreement rate measures grading consistency, not how often agents answered correctly. All tools use a frozen offline snapshot so runs can be replayed exactly.",
+        "zh": "一致率衡量的是判分是否一致，不是智能体的答题正确率。所有工具都使用固定的离线快照，每次测试都能精确重放。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.16826",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
