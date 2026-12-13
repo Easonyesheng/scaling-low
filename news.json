@@ -1617,6 +1617,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "nist-risk-framework-successor-public-comment",
+      "date": "2026-12-09",
+      "topic": "governance",
+      "kind": "proposal",
+      "title": {
+        "en": "NIST seeks public comment on its draft framework for managing superintelligence risks",
+        "zh": "NIST 就超级智能风险管理框架草案公开征求意见"
+      },
+      "summary": {
+        "en": "NIST released a draft of its Super Intelligence Risk Management Framework 2.0 and described it as the successor to its AI Risk Management Framework 1.0.",
+        "zh": "NIST 发布了《超级智能风险管理框架》2.0 版草案，将其定位为《人工智能风险管理框架》1.0 版的后续版本。"
+      },
+      "takeaway": {
+        "en": "The 2.0 text is open for comment, not final.",
+        "zh": "2.0 版仍在征求意见，尚未定稿。"
+      },
+      "source": {
+        "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+        "label": {
+          "en": "NIST",
+          "zh": "美国国家标准与技术研究院"
+        }
+      }
     }
   ]
 }
