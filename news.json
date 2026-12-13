@@ -1592,6 +1592,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "otc-medication-identification-set-transformer-gemma",
+      "date": "2026-12-12",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "On 230 selected OTC medication cases, a compact pipeline came close to Gemma 4 31B in joint accuracy, authors report",
+        "zh": "作者报告：在选取的230个非处方药识别案例中，小模型方案的联合准确率接近 Gemma 4 31B"
+      },
+      "summary": {
+        "en": "The authors built the benchmark from official drug listings and labels. Across 153 medication families, they report 83.91% joint accuracy for a pipeline using a Set Transformer with 881,513 trainable parameters, versus 84.35% for untuned Gemma 4 31B.",
+        "zh": "作者依据官方药品名录和标签构建评测。验证案例涵盖153个药品家族：采用 Set Transformer（881,513个可训练参数）的方案联合准确率为83.91%，未经微调的 Gemma 4 31B 为84.35%。"
+      },
+      "takeaway": {
+        "en": "One OTC name can refer to products with different active ingredients. The task requires recognizing when the evidence is insufficient to identify a formulation, not just matching product details.",
+        "zh": "同一个非处方药名称可能对应有效成分不同的产品。这项任务不只考查能否匹配产品细节，也考查能否判断现有证据不足以确定具体配方。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.17051",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
