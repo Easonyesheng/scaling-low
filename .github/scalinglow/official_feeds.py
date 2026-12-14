@@ -9,14 +9,51 @@ import xml.etree.ElementTree as ET
 
 FEEDS=(
     ('OpenAI', 'https://openai.com/news/rss.xml'),
+    ('Anthropic', 'https://www.anthropic.com/news/announcements'),
     ('Google DeepMind', 'https://deepmind.google/blog/rss.xml'),
     ('NIST', 'https://www.nist.gov/news-events/news/rss.xml'),
-    ('arXiv cs.AI', 'https://rss.arxiv.org/rss/cs.AI'),
-    ('arXiv cs.CL', 'https://rss.arxiv.org/rss/cs.CL'),
 )
 RISK = re.compile(r'\b(?:artificial intelligence|ai|machine learning|model|llm|agent|data cent(?:er|re))s?\b',re.I)
 TOPIC = re.compile(r'\b(?:reliab\w*|calibrat\w*|robust\w*|risk\w*|safet\w*|audit\w*|evaluat\w*|oversight|govern\w*|assurance|electricity|energy|infrastruct\w*|mitigat\w*|monitor\w*|failure\w*)\b',re.I)
 BLOCK = re.compile(r'\b(?:exploit\w*|weapon\w*|bioweapon\w*|ransomware|malware|jailbreak\w*|phishing|lawsuit|alleg\w*|suicid\w*|stock price)\b',re.I)
+
+EVENT = re.compile(r'\b(?:flagship model|risk (?:report|assessment)|regulat\w*|public comment|recall|outage|construction pause|halt\w*|suspend\w*|system card)\b',re.I)
+MODEL_RELEASE = re.compile(r'\b(?:flagship model|new model release)\b', re.I)
+
+def is_research(label):
+    return label.lower().startswith('arxiv ')
+
+def eligible(label,title,facts):
+    snippet=title+' '+facts
+    if BLOCK.search(snippet):
+        return False
+    return bool((RISK.search(snippet) and TOPIC.search(snippet)) or
+                (not is_research(label) and MODEL_RELEASE.search(snippet)))
+
+def parse_anthropic(data,label,today,canon):
+    """Read dated, same-origin news cards from Anthropic's public announcements."""
+    html=data.decode('utf-8')
+    cards=re.findall(r'<li\b[^>]*\bdata-listing-row="[^"]+"[^>]*>(.*?)</li>',html,re.S)
+    if not cards:
+        raise ValueError('anthropic_card_markup_missing')
+    rows=[]
+    for card in cards:
+        link=re.search(r'<a\b[^>]*\bhref="(/news/[a-z0-9-]+)"',card)
+        title=re.search(r'<h3\b[^>]*>(.*?)</h3>',card,re.S)
+        excerpt=re.search(r'<p\b[^>]*>(.*?)</p>',card,re.S)
+        stamp=re.search(r'<time\b[^>]*>(.*?)</time>',card,re.S)
+        if not (link and title and excerpt and stamp):
+            continue
+        try:
+            published=dt.datetime.strptime(clean(stamp[1]),'%b %d, %Y').date()
+        except ValueError:
+            continue
+        headline,facts=clean(title[1]),clean(excerpt[1])
+        u=canon('https://www.anthropic.com'+link[1])
+        if u and 0<=(today-published).days<=4 and eligible(label,headline,facts):
+            rows.append({'source':label,'url':u,'date':published.isoformat(),
+                         'title':headline[:240],'excerpt':facts[:760]})
+    return rows
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -57,8 +94,7 @@ def parse(xml,label,today,canon):
         if link.startswith('http://arxiv.org/'):
             link='https://'+link.removeprefix('http://')
         clean_url=canon(link)
-        snippet=title+' '+facts
-        if clean_url and RISK.search(snippet) and TOPIC.search(snippet) and not BLOCK.search(snippet):
+        if clean_url and eligible(label,title,facts):
             rows.append({'source':label,'url':clean_url,'date':published.isoformat(),
                          'title':title[:240],'excerpt':facts[:760]})
     return rows
@@ -95,14 +131,16 @@ def parse_arxiv_list(data,label,today,canon):
 def collect(today,canon,feeds=FEEDS):
     def get(item, listing=False):
         label,url=item
-        req=urllib.request.Request(url,headers={'Accept':('text/html' if listing else 'application/rss+xml, application/atom+xml, text/xml, application/xml'),
+        html_source=listing or label=='Anthropic'
+        parser=parse_arxiv_list if listing else parse_anthropic if label=='Anthropic' else parse
+        req=urllib.request.Request(url,headers={'Accept':('text/html' if html_source else 'application/rss+xml, application/atom+xml, text/xml, application/xml'),
                                                  'Accept-Encoding':'identity','User-Agent':'ScalingLowFeedReader/1.0'})
         opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
         try:
             with opener.open(req,timeout=10) as res:
                 data=res.read(2_000_001)
             if len(data)>2_000_000: return False,[]
-            return True,(parse_arxiv_list if listing else parse)(data,label,today,canon)
+            return True,parser(data,label,today,canon)
         except (OSError,ValueError,ET.ParseError): return False,[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(feeds)) as pool:
         results=list(pool.map(get,feeds))
@@ -110,15 +148,6 @@ def collect(today,canon,feeds=FEEDS):
     for ok,items in results:
         for a in items:
             unique.setdefault(a['url'],a)
-    if not unique and feeds == FEEDS:
-        fallback=[('arXiv '+cat,'https://arxiv.org/list/'+cat+'/new') for cat in ('cs.AI','cs.CL')]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-            extra=list(pool.map(lambda item:get(item,listing=True),fallback))
-        print(f'Usable arXiv backup listings: {sum(ok for ok,_ in extra)}.',flush=True)
-        results.extend(extra)
-        for ok,items in extra:
-            for a in items:
-                unique.setdefault(a['url'],a)
     return sum(ok for ok,_ in results),list(unique.values())
 
 def select(query,rows):
@@ -127,4 +156,11 @@ def select(query,rows):
     def score(item):
         words=set(re.findall(r'[a-z][a-z0-9-]{3,}',(item['title']+' '+item['excerpt']).lower()))
         return (len(words&keys),item['date'],item['url'])
-    return sorted(rows,key=score,reverse=True)[:10]
+    events=[item for item in rows if not is_research(item['source'])]
+    if events:
+        def event_score(item):
+            return (bool(EVENT.search(item['title']+' '+item['excerpt'])), item['date'], score(item)[0])
+        # Keep the search query relevant within the event lane, not across lanes.
+        # The novelty check runs before selection; do not bury events under preprints.
+        return sorted(events,key=event_score,reverse=True)[:10]
+    return []
