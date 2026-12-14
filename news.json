@@ -1642,6 +1642,31 @@
           "zh": "美国国家标准与技术研究院"
         }
       }
+    },
+    {
+      "id": "converse-privacy-test-withholding-versus-limited-disclosure",
+      "date": "2026-12-14",
+      "topic": "reliability",
+      "kind": "research",
+      "title": {
+        "en": "In a privacy test, the defense with the lowest attack success rate withheld the requested item in half its successful defenses, authors report",
+        "zh": "作者报告：隐私测试中，攻击成功率最低的防护方案在半数成功防御案例中完全隐去了所问信息"
+      },
+      "summary": {
+        "en": "The authors compared eight configurations in which a second model reviewed an agent’s outgoing messages. Each of the 182 ConVerse cases specified a less detailed version of the requested information that the agent was allowed to share. The authors ranked attack success using their own scoring rule.",
+        "zh": "作者比较了八种防护配置，均由第二个模型审核智能体待发送的消息。182 个 ConVerse 测试案例各自规定了所问信息可以披露到什么程度。作者按其评分规则比较各配置的攻击成功率。"
+      },
+      "takeaway": {
+        "en": "A score that tracks only leakage cannot tell whether the agent gave a useful, permitted version of the information or left the item out entirely.",
+        "zh": "只看信息是否泄露，无法区分智能体是按允许的详细程度提供了信息，还是完全没有提供所问内容。"
+      },
+      "source": {
+        "url": "https://arxiv.org/abs/2612.18837",
+        "label": {
+          "en": "arXiv cs.AI",
+          "zh": "arXiv 人工智能"
+        }
+      }
     }
   ]
 }
