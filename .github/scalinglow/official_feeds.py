@@ -3,7 +3,9 @@ import concurrent.futures
 import datetime as dt
 from email.utils import parsedate_to_datetime
 from html import unescape
+import json
 import re
+from urllib.parse import urlsplit
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -94,7 +96,7 @@ def parse(xml,label,today,canon):
         if link.startswith('http://arxiv.org/'):
             link='https://'+link.removeprefix('http://')
         clean_url=canon(link)
-        if clean_url and eligible(label,title,facts):
+        if clean_url and not clean_url.startswith('https://x.com/') and eligible(label,title,facts):
             rows.append({'source':label,'url':clean_url,'date':published.isoformat(),
                          'title':title[:240],'excerpt':facts[:760]})
     return rows
@@ -150,6 +152,35 @@ def collect(today,canon,feeds=FEEDS):
             unique.setdefault(a['url'],a)
     return sum(ok for ok,_ in results),list(unique.values())
 
+def load_editorial_watch(path, today, canon):
+    """A versioned, reviewed queue; never admit arbitrary social links from feeds."""
+    if not path.exists():
+        return []
+    if path.stat().st_size > 16000:
+        raise ValueError('editorial_watch_too_large')
+    items=json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(items,list) or len(items)>12:
+        raise ValueError('editorial_watch_schema')
+    rows=[]
+    for item in items:
+        try:
+            u=canon(item['url'])
+            support=urlsplit(item['coverage'])
+            published=dt.date.fromisoformat(item['date'])
+            title,facts=item['title'],item['excerpt']
+            if (not u or not u.startswith('https://x.com/') or support.scheme!='https'
+                or support.hostname not in {'tech.ifeng.com','finance.sina.com.cn','www.toolai.io'}
+                or not isinstance(title,str) or not 1<=len(title)<=240
+                or not isinstance(facts,str) or not 1<=len(facts)<=760):
+                raise ValueError('editorial_watch_entry')
+        except (KeyError,TypeError,AttributeError) as err:
+            raise ValueError('editorial_watch_entry') from err
+        if 0<=(today-published).days<=4:
+            rows.append({'source':'Author post on X','url':u,'date':published.isoformat(),
+                         'title':title,'excerpt':facts,'editorial_watch':True})
+    return rows
+
+
 def select(query,rows):
     keys={x for x in re.findall(r'[a-z][a-z0-9-]{3,}',query.lower())
           if x not in {'find','recent','news','latest','from','with','about','published','risk'}}
@@ -159,7 +190,7 @@ def select(query,rows):
     events=[item for item in rows if not is_research(item['source'])]
     if events:
         def event_score(item):
-            return (bool(EVENT.search(item['title']+' '+item['excerpt'])), item['date'], score(item)[0])
+            return (bool(item.get('editorial_watch')), bool(EVENT.search(item['title']+' '+item['excerpt'])), item['date'], score(item)[0])
         # Keep the search query relevant within the event lane, not across lanes.
         # The novelty check runs before selection; do not bury events under preprints.
         return sorted(events,key=event_score,reverse=True)[:10]

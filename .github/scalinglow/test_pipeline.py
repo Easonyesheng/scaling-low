@@ -9,7 +9,7 @@ import unittest
 
 from daily import canonical, editorial_guide, editorial_prompt, validate, KINDS, bind_source_labels, apply_model_settings, make_patch, DSH_MODEL_PROFILE
 from publish import append
-from official_feeds import parse, parse_arxiv_list
+from official_feeds import parse, parse_arxiv_list, load_editorial_watch, select
 
 ROOT = Path(__file__).resolve().parents[2]
 TODAY = date(2026, 11, 24)
@@ -130,6 +130,29 @@ class Pipeline(unittest.TestCase):
             append(archive, candidate, SHA, TODAY)
         with self.assertRaisesRegex(ValueError, 'source version mismatch'):
             append(archive, candidate, 'c' * 40, TODAY)
+
+    def test_editorial_watch_priority_and_expiry(self):
+        day = date(2026, 12, 15)
+        path = Path(__file__).with_name('editorial_watch.json')
+        rows = load_editorial_watch(path, day, canonical)
+        jepa = next(row for row in rows if '2132123317746499813' in row['url'])
+        ordinary = {'source':'OpenAI','url':'https://openai.com/index/test','date':day.isoformat(),
+                    'title':'AI risk report','excerpt':'AI risk report'}
+        self.assertEqual(select('AI risk report', [ordinary, jepa])[0], jepa)
+        self.assertNotIn(jepa, load_editorial_watch(path, date(2026, 12, 18), canonical))
+        self.assertIsNone(canonical('https://x.com/davidsunok47'))
+        self.assertFalse(parse(b'<rss><channel><item><title>AI risk report</title><description>AI risk report</description><pubDate>2026-12-13</pubDate><link>https://x.com/davidsunok47/status/2132123317746499813</link></item></channel></rss>', 'OpenAI', day, canonical))
+
+    def test_social_claim_requires_bilingual_label_at_publish(self):
+        candidate = draft('https://x.com/davidsunok47/status/2132123317746499813', 'claim-jepa-fixture')
+        candidate['kind'] = 'report'
+        old = {'schemaVersion': 1, 'entries': []}
+        with self.assertRaisesRegex(ValueError, 'publishing validation'):
+            append(old, payload([candidate]), SHA, TODAY)
+        candidate['title'] = {'en': 'Claim check: JEPA', 'zh': '声明核查：JEPA'}
+        updated, ids = append(old, payload([candidate]), SHA, TODAY)
+        self.assertEqual(ids, [candidate['id']])
+        self.assertEqual(append(updated, payload([candidate]), SHA, TODAY)[1], [])
 
 
 if __name__ == '__main__':
