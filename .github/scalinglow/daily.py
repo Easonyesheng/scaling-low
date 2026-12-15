@@ -47,8 +47,11 @@ Reject events already in the digest, not just duplicate URLs. Return JSON only:
 "takeaway":{"en":"English","zh":"简体中文"},
 "source_url":"exact HTTPS URL cited by search, never guessed"}]}
 Summarize only facts stated in the supplied title or excerpt.
-Give relevant recent editorial-watch items priority over routine proposals.
-An editorial_watch item is a public claim, not a proven result. Classify it
+When two distinct, adequately sourced editorial-watch items are available,
+return both before routine proposals. Otherwise prefer one solid item.
+A public_claim is a claim, not a proven result. An official_release reports
+only the publisher's announcement; distinguish reported training details from independent verification.
+For a public_claim, classify it
 as report; prefix titles with "Claim check:" in English and "声明核查：" in
 Chinese. Attribute the claim in both languages, describe what the original
 post did not provide, and never treat a reaction or prior work as validation.
@@ -60,7 +63,7 @@ Use a concrete action or contrast, not a generic announcement. Match the scope
 and attribution in Chinese and English. Use a number only if the feed states it
 with enough context to preserve the comparison. Use the summary for facts and
 the takeaway for the supported caveat or risk; never fabricate opposition or add
-allegations or personal details. Prefer one solid item when one exists.
+allegations or personal details. Do not pad the batch with weak items.
 Return 0 to 2 entries. No Markdown.
 Supply only source_url; the system adds publisher attribution."""
 TOOL = {'name':'search','description':'One bounded primary-source AI-risk news search.',
@@ -73,6 +76,12 @@ def canonical(raw):
     try:
         url=urllib.parse.urlsplit(raw)
         host=url.hostname or ''
+        if host=='api-docs.deepseek.com':
+            if (url.scheme=='https' and url.netloc.lower()==host and
+                url.path.rstrip('/')=='/updates' and
+                re.fullmatch(r'deepseek-[a-z0-9-]{5,100}-update',url.fragment)):
+                return 'https://api-docs.deepseek.com/updates#'+url.fragment
+            return None
         if host=='x.com':
             if (url.scheme=='https' and url.netloc.lower()==host and
                 re.fullmatch(r'/[A-Za-z0-9_]{1,15}/status/[0-9]{15,22}',url.path)):
@@ -168,6 +177,7 @@ def existing_urls(entries):
 
 
 PUBLISHER_LABELS = {
+    'DeepSeek': 'DeepSeek 官方更新日志',
     'Author post on X': '作者在 X 的原帖',
     'OpenAI': 'OpenAI 官方资讯',
     'Google DeepMind': '谷歌 DeepMind 官方博客',

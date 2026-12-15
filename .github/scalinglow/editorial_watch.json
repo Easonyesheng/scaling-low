@@ -4,6 +4,14 @@
     "url": "https://x.com/davidsunok47/status/2132123317746499813",
     "title": "Junhan Sun claims to have solved JEPA and says he will open-source the work",
     "excerpt": "The December 13 public post asserts that Sun has solved JEPA and promises to open-source the work. The post does not include a paper, code, weights or benchmark results for the claim. Prior INTACT-JEPA work is separate and is not evidence for this announcement. A social reaction is not independent validation.",
-    "coverage": "https://tech.ifeng.com/c/8yqK6r3plwD"
+    "coverage": "https://tech.ifeng.com/c/8yqK6r3plwD",
+    "type": "public_claim"
+  },
+  {
+    "type": "official_release",
+    "date": "2026-12-14",
+    "url": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-1214-update",
+    "title": "DeepSeek updates V4.1 Flash across web, app and API without changing the API name or price",
+    "excerpt": "DeepSeek says V4.1 Flash was jointly trained on NVIDIA and Huawei Ascend 950DT GPUs. The December 14 checkpoint is live across web, app and API; the deepseek-flash alias, calling method and pricing are unchanged. The announcement does not specify chip allocation or which training stages ran on each platform. DeepSeek's own coding benchmark results used the Claude Code harness."
   }
 ]

@@ -165,19 +165,26 @@ def load_editorial_watch(path, today, canon):
     for item in items:
         try:
             u=canon(item['url'])
-            support=urlsplit(item['coverage'])
+            support=urlsplit(item.get('coverage',''))
             published=dt.date.fromisoformat(item['date'])
             title,facts=item['title'],item['excerpt']
-            if (not u or not u.startswith('https://x.com/') or support.scheme!='https'
-                or support.hostname not in {'tech.ifeng.com','finance.sina.com.cn','www.toolai.io'}
-                or not isinstance(title,str) or not 1<=len(title)<=240
+            kind=item['type']
+            if (kind=='public_claim' and u and u.startswith('https://x.com/')
+                and support.scheme=='https' and support.hostname in
+                {'tech.ifeng.com','finance.sina.com.cn','www.toolai.io'}):
+                publisher='Author post on X'
+            elif kind=='official_release' and u and u.startswith('https://api-docs.deepseek.com/updates#'):
+                publisher='DeepSeek'
+            else:
+                raise ValueError('editorial_watch_source')
+            if (not isinstance(title,str) or not 1<=len(title)<=240
                 or not isinstance(facts,str) or not 1<=len(facts)<=760):
                 raise ValueError('editorial_watch_entry')
         except (KeyError,TypeError,AttributeError) as err:
             raise ValueError('editorial_watch_entry') from err
         if 0<=(today-published).days<=4:
-            rows.append({'source':'Author post on X','url':u,'date':published.isoformat(),
-                         'title':title,'excerpt':facts,'editorial_watch':True})
+            rows.append({'source':publisher,'url':u,'date':published.isoformat(),
+                         'title':title,'excerpt':facts,'editorial_watch':kind})
     return rows
 
 

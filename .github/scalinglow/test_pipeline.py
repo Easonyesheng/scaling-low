@@ -138,7 +138,11 @@ class Pipeline(unittest.TestCase):
         jepa = next(row for row in rows if '2132123317746499813' in row['url'])
         ordinary = {'source':'OpenAI','url':'https://openai.com/index/test','date':day.isoformat(),
                     'title':'AI risk report','excerpt':'AI risk report'}
-        self.assertEqual(select('AI risk report', [ordinary, jepa])[0], jepa)
+        release = next(row for row in rows if row['source']=='DeepSeek')
+        self.assertEqual({row['url'] for row in select('AI risk report', [ordinary, *rows])[:2]},
+                         {jepa['url'], release['url']})
+        self.assertEqual(canonical(release['url']), release['url'])
+        self.assertNotEqual(canonical(release['url'].replace('1214', '1017')), release['url'])
         self.assertNotIn(jepa, load_editorial_watch(path, date(2026, 12, 18), canonical))
         self.assertIsNone(canonical('https://x.com/davidsunok47'))
         self.assertFalse(parse(b'<rss><channel><item><title>AI risk report</title><description>AI risk report</description><pubDate>2026-12-13</pubDate><link>https://x.com/davidsunok47/status/2132123317746499813</link></item></channel></rss>', 'OpenAI', day, canonical))
