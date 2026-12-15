@@ -1692,6 +1692,56 @@
           "zh": "OpenAI 官方资讯"
         }
       }
+    },
+    {
+      "id": "deepseek-flash-new-checkpoint-same-api-alias",
+      "date": "2026-12-14",
+      "topic": "infrastructure",
+      "kind": "company",
+      "title": {
+        "en": "DeepSeek says it updated V4.1 Flash without changing the API alias or price",
+        "zh": "DeepSeek 称已更新 V4.1 Flash，API 别名和价格不变"
+      },
+      "summary": {
+        "en": "DeepSeek says the December 14 checkpoint is live on the web, in the app and through the API. API users still call deepseek-flash the same way. The company says it trained V4.1 Flash on both NVIDIA and Huawei Ascend 950DT GPUs.",
+        "zh": "DeepSeek 称，12 月 14 日的模型版本已在网页端、应用和 API 上线，API 用户仍可按原方式调用 deepseek-flash。公司称，V4.1 Flash 使用英伟达 GPU 和华为昇腾 950DT GPU 联合训练。"
+      },
+      "takeaway": {
+        "en": "DeepSeek did not specify how it allocated chips or which training stages ran on each platform. Its own coding benchmark results used the Claude Code harness.",
+        "zh": "DeepSeek 未说明两类芯片如何分配，也未说明各平台分别承担哪些训练阶段。公司公布的编程基准成绩是在 Claude Code 运行框架下测得的。"
+      },
+      "source": {
+        "url": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-1214-update",
+        "label": {
+          "en": "DeepSeek",
+          "zh": "DeepSeek 官方更新日志"
+        }
+      }
+    },
+    {
+      "id": "junhan-sun-jepa-claim-without-code-or-results",
+      "date": "2026-12-13",
+      "topic": "reliability",
+      "kind": "report",
+      "title": {
+        "en": "Claim check: Junhan Sun says he solved JEPA, but his post provides no code or benchmark results",
+        "zh": "声明核查：Junhan Sun 称已解决 JEPA，但帖中未给出代码或基准测试结果"
+      },
+      "summary": {
+        "en": "In his December 13 post, Sun promised to open-source the work. The post included neither a paper nor model weights.",
+        "zh": "Sun 在 12 月 13 日的帖子中承诺将这项工作开源。帖中未附论文或模型权重。"
+      },
+      "takeaway": {
+        "en": "The earlier INTACT-JEPA work is separate and does not substantiate this claim. Reactions to the post do not independently verify it either.",
+        "zh": "此前的 INTACT-JEPA 是另一项工作，不能佐证这次声明。对帖子的回应也不构成独立验证。"
+      },
+      "source": {
+        "url": "https://x.com/davidsunok47/status/2132123317746499813",
+        "label": {
+          "en": "Author post on X",
+          "zh": "作者在 X 的原帖"
+        }
+      }
     }
   ]
 }
