@@ -1667,6 +1667,31 @@
           "zh": "arXiv 人工智能"
         }
       }
+    },
+    {
+      "id": "independent-assessments-to-price-lab-agent-risk",
+      "date": "2026-12-14",
+      "topic": "governance",
+      "kind": "proposal",
+      "title": {
+        "en": "Dean Ball explores how insurers could price the risk of labs losing control of frontier AI agents",
+        "zh": "Dean Ball 探讨：保险公司如何给研究实验室失去对前沿 AI 智能体控制的风险定价"
+      },
+      "summary": {
+        "en": "Ball considers using independent assessments as the basis for insurers’ pricing decisions.",
+        "zh": "Ball 探讨了保险公司以独立评估作为定价依据的做法。"
+      },
+      "takeaway": {
+        "en": "The proposal concerns pricing the risk, not demonstrating that labs can prevent a loss of control.",
+        "zh": "这项设想讨论的是如何给风险定价，并未证明实验室能够防止智能体失控。"
+      },
+      "source": {
+        "url": "https://openai.com/index/is-insurance-the-answer",
+        "label": {
+          "en": "OpenAI",
+          "zh": "OpenAI 官方资讯"
+        }
+      }
     }
   ]
 }
