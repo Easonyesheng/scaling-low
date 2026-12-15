@@ -1742,6 +1742,31 @@
           "zh": "作者在 X 的原帖"
         }
       }
+    },
+    {
+      "id": "meesho-ai-clears-low-risk-pull-requests",
+      "date": "2026-12-15",
+      "topic": "governance",
+      "kind": "company",
+      "title": {
+        "en": "Meesho lets AI clear low-risk pull requests but flags higher-risk changes for human review, OpenAI says",
+        "zh": "OpenAI 称，Meesho 让 AI 放行低风险合并请求，但会标记风险较高的改动，交由人工审查"
+      },
+      "summary": {
+        "en": "OpenAI says Meesho built its code review system with GPT‑6.1 Sol and the Codex SDK to check for demonstrable bugs.",
+        "zh": "OpenAI 称，Meesho 使用 GPT‑6.1 Sol 和 Codex SDK 构建了代码审查系统，用来检查可证实的程序错误。"
+      },
+      "takeaway": {
+        "en": "The excerpt describes which changes get human review, not how reliably the system distinguishes low-risk changes from higher-risk ones.",
+        "zh": "这段介绍说明了哪些改动会交给人工审查，但未说明系统区分低风险与较高风险改动的准确程度。"
+      },
+      "source": {
+        "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+        "label": {
+          "en": "OpenAI",
+          "zh": "OpenAI 官方资讯"
+        }
+      }
     }
   ]
 }
