@@ -1767,6 +1767,31 @@
           "zh": "OpenAI 官方资讯"
         }
       }
+    },
+    {
+      "id": "openai-election-review-voter-information-and-misuse",
+      "date": "2026-12-17",
+      "topic": "misuse",
+      "kind": "report",
+      "title": {
+        "en": "OpenAI says ChatGPT helped voters find reliable information and reviews its efforts to curb election misuse",
+        "zh": "OpenAI 称 ChatGPT 帮助选民找到可靠信息，并回顾其遏制选举中 AI 滥用的工作"
+      },
+      "summary": {
+        "en": "OpenAI’s global post-election report covers how ChatGPT assisted voters in 2026 and what OpenAI did to protect election systems.",
+        "zh": "OpenAI 的全球选后报告回顾了 ChatGPT 在 2026 年如何帮助选民，以及公司为保护选举系统所做的工作。"
+      },
+      "takeaway": {
+        "en": "The excerpt describes OpenAI’s efforts to curb misuse but gives no measure of their effectiveness.",
+        "zh": "摘要提到 OpenAI 为遏制滥用所做的工作，但没有给出衡量成效的数据。"
+      },
+      "source": {
+        "url": "https://openai.com/index/global-post-election-report",
+        "label": {
+          "en": "OpenAI",
+          "zh": "OpenAI 官方资讯"
+        }
+      }
     }
   ]
 }
