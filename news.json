@@ -1792,6 +1792,31 @@
           "zh": "OpenAI 官方资讯"
         }
       }
+    },
+    {
+      "id": "codex-experiment-design-decisions-researchers-identify",
+      "date": "2026-12-18",
+      "topic": "governance",
+      "kind": "research",
+      "title": {
+        "en": "When Codex designs experiments, how often can researchers identify its decisions? OpenAI tracks both",
+        "zh": "Codex 设计实验时做了哪些决定？研究人员多常能辨认出来？OpenAI 追踪这两点"
+      },
+      "summary": {
+        "en": "OpenAI reports measuring human oversight in AI research by tracking the decisions Codex makes during experiment design and how often researchers can identify those decisions.",
+        "zh": "OpenAI 称，为衡量 AI 研究中的人工监督，它追踪 Codex 在实验设计中做出的决定，并统计研究人员辨认出这些决定的频率。"
+      },
+      "takeaway": {
+        "en": "The excerpt describes what OpenAI measures but gives no identification rate. It does not say how often researchers missed a decision.",
+        "zh": "摘要说明了衡量方法，但未给出识别率，因此无法据此判断研究人员多常漏掉 Codex 的决定。"
+      },
+      "source": {
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "label": {
+          "en": "OpenAI",
+          "zh": "OpenAI 官方资讯"
+        }
+      }
     }
   ]
 }
