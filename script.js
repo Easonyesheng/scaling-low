@@ -513,7 +513,7 @@
       const list = document.getElementById('bubble-history-list');
       list.replaceChildren();
       const entries = Array.isArray(bubble.history) ? [...bubble.history] : [];
-      if (bubble.revision) entries.push({...bubble.revision, tracks:bubble.tracks});
+      if (bubble.revision) entries.push({...bubble.revision, target:bubble.target});
       for (const revision of entries.filter(r=>r && timestamp(r.changedAt) && bilingual(r.note))
         .sort((a,b)=>Date.parse(b.changedAt)-Date.parse(a.changedAt))) {
         const tracks = trackKeys.map(key=>revision.tracks?.[key]);
@@ -540,32 +540,21 @@
       checkpoint.dateTime = new Date(deadline).toISOString();
       checkpoint.textContent = time(deadline);
       if (!bubble) return;
-      const terms = trackKeys.map(key => {
-        const track = bubble.tracks[key];
-        return `${Date.parse(track.target)} × ${track.weight}`;
-      });
-      document.getElementById('bubble-formula').textContent =
-        `(${terms.join(' + ')}) ÷ 100 → ${new Date(deadline).toISOString()}`;
-      document.getElementById('bubble-method').textContent = (bilingual(bubble.method) ? bubble.method[language] : bubble.method);
+      document.getElementById('bubble-method').textContent = bubble.method[language];
       document.getElementById('bubble-as-of').textContent =
-        (zh ? '数据基准：' : 'As of: ') + time(bubble.asOf);
+        (zh ? '设定时间：' : 'Set on: ') + time(bubble.asOf);
       const list = document.getElementById('bubble-tracks');
       const sources = document.getElementById('bubble-sources');
       list.replaceChildren();
       sources.replaceChildren();
-      for (const key of trackKeys) {
-        const track = bubble.tracks[key], weight = track.weight + '%';
-        const label = trackName(key);
-        document.querySelector(`[data-share="${key}"]`).textContent = weight;
-        document.querySelector(`[data-bar="${key}"]`).style.width = weight;
+      for (const criterion of bubble.criteria) {
         const item = node(list, 'li');
-        node(item, 'strong', `${label} ${weight} · ${time(track.target)}`);
-        node(item, 'p', track.summary[language]);
+        node(item, 'strong', criterion.label[language]);
+        node(item, 'p', criterion.summary[language]);
       }
       for (const source of bubble.sources) node(sources, 'a', source.label[language]).href = source.url;
       document.getElementById('bubble-fallback').hidden = true;
       document.getElementById('bubble-details').hidden = false;
-      document.getElementById('bubble-mix').hidden = false;
       renderBubbleHistory();
     }
     async function loadBubble() {
@@ -573,16 +562,16 @@
         const response = await fetch('./bubble.json', { cache: 'no-cache' });
         if (!response.ok) return;
         const data = await response.json();
-        if (data?.schemaVersion !== 1 || !timestamp(data.asOf) || !(bilingual(data.method) || nonEmpty(data.method)) ||
+        if (data?.schemaVersion !== 2 || !timestamp(data.asOf) || !timestamp(data.target) ||
+          Date.parse(data.target) < Date.parse(data.asOf) || !bilingual(data.method) ||
+          !Array.isArray(data.criteria) || data.criteria.length !== 2 ||
+          !data.criteria.every(c => c && bilingual(c.label) && bilingual(c.summary)) ||
           !Array.isArray(data.sources) || !data.sources.length || !data.sources.every(goodLink)) return;
-        const tracks = trackKeys.map(key => data.tracks?.[key]);
-        if (!validTracks(tracks) || !tracks.every(track =>
-          Date.parse(track.target) >= Date.parse(data.asOf) && bilingual(track.summary))) return;
-        deadline = weightedTarget(tracks);
+        deadline = Date.parse(data.target);
         bubble = data;
         renderBubble();
         tick();
-      } catch { /* Keep the original editorial checkpoint if the feed is unavailable. */ }
+      } catch { /* Keep the review date embedded in the homepage if the snapshot is unavailable. */ }
     }
 
     function applyLanguage() {

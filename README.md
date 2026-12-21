@@ -49,11 +49,11 @@ From the repository root, run `python3 -m http.server` and open `http://localhos
 
 Add an object to `entries` in `news.json` using a unique `id`, ISO publication date (`YYYY-MM-DD`), `topic` (misuse, reliability, governance, infrastructure), and `kind` (report, proposal, research, company). Supply `en` and `zh` strings for `title`, `summary`, `takeaway`, and `source.label`, plus the original HTTPS `source.url`. Keep the source’s observation in the summary and the editorial reading in the takeaway. Display order is newest first.
 
-### Bubble countdown
+### Forecast review countdown
 
-`bubble.json` is a separately reviewed editorial snapshot, not an output of the hourly DSH news job. The homepage calculates the single countdown from its two timezone-qualified track dates and integer weights (total 100), and falls back to the original checkpoint if the snapshot is unavailable. Follow [the analysis guide](prompts/BUBBLE_TIMING_ANALYSIS.md) when updating the observation points, the evidence and the snapshot date together.
+`bubble.json` is an editorial snapshot, independent of the hourly DSH news job. The homepage uses the fixed, timezone-qualified review time for the published forecast in `atlas-data/forecast-2027q3.json`, not a date calculated from market data. Browser-local display and the embedded fallback refer to the same UTC instant. The clock does not settle the forecast automatically.
 
-The clock always counts to the same UTC instant. The frontend formats dates in the visitor’s browser time zone, including historical records. For each approved change to the countdown, append the superseded snapshot (its `revision.changedAt`, `revision.note`, and both `tracks` with their weights and targets) to `history`, then update `revision` with the publication timestamp and a bilingual reason. Never rewrite past entries. The newest log entry is drawn from the active settings rather than copied.
+For a change in review timing, preserve the prior revision and target (or legacy weighted tracks) by appending them to `history`. The previous [two-track analysis guide](prompts/BUBBLE_TIMING_ANALYSIS.md) documents a prior version; those milestones remain in the log. Never rewrite past entries or the original forecast thresholds.
 
 ### Scaling Low Data Observatory
 

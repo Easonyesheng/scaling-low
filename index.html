@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#110d0b"><title>Scaling Low | AI 风险与叙事核查</title><meta name="description" content="AI risk, claim checks, and the evidence behind the headlines.">
-<link rel="stylesheet" href="style.css?v=risk-console-01"><link rel="stylesheet" href="observatory.css?v=1"><script src="observatory.js?v=1" defer></script><script src="script.js?v=risk-console-02"></script><script src="atlas.js?v=risk-console-01" defer></script>
+<link rel="stylesheet" href="style.css?v=risk-console-01"><link rel="stylesheet" href="observatory.css?v=1"><script src="observatory.js?v=1" defer></script><script src="script.js?v=forecast-clock-03"></script><script src="atlas.js?v=risk-console-01" defer></script>
 </head><body id="top">
 <canvas id="world-scene" aria-hidden="true"></canvas>
 <input id="signal-pause" type="checkbox" aria-label="Pause background motion" data-en-label="Pause background motion" data-zh-label="暂停背景动效">
@@ -52,25 +52,16 @@
 <g class="impact-sparks" fill="none" stroke="#ff9462" stroke-width="1.5"><path d="M20 151H116M182 314H196M313 285H330M580 96l36-23m8-5 13-7"/><path d="M566 282l53 34m-25-2 25 2-6-21" stroke-width="3"/></g>
 </svg></h1><p class="tagline"><span class="en">The loss goes down. The bill doesn’t.</span><span class="zh" lang="zh-Hans">损失降了，账单可没降。</span></p></div>
 <section class="checkpoint" aria-labelledby="clock-title">
-<div class="meta"><i></i><span class="en">Next checkpoint</span><span class="zh" lang="zh-Hans">下一次观察</span></div>
-<h2 id="clock-title"><span class="en">AI cycle review countdown</span><span class="zh" lang="zh-Hans">AI 周期复盘倒计时</span></h2>
+<div class="meta"><i></i><span class="en">Next forecast review</span><span class="zh" lang="zh-Hans">下次预测验收</span></div>
+<h2 id="clock-title"><span class="en">Countdown to the forecast review</span><span class="zh" lang="zh-Hans">预测验收倒计时</span></h2>
 <div id="clock" role="timer" aria-live="off" hidden><div><strong></strong><span class="en">Days</span><span class="zh" lang="zh-Hans">天</span></div><div><strong></strong><span class="en">Hours</span><span class="zh" lang="zh-Hans">小时</span></div><div><strong></strong><span class="en">Minutes</span><span class="zh" lang="zh-Hans">分钟</span></div><div><strong></strong><span class="en">Seconds</span><span class="zh" lang="zh-Hans">秒</span></div></div>
-<div id="bubble-mix" class="bubble-mix" hidden>
-<div class="bubble-mix-labels"><span><span class="en">Technical</span><span class="zh" lang="zh-Hans">技术面</span> <b data-share="technical"></b></span><span><span class="en">Economic</span><span class="zh" lang="zh-Hans">经济面</span> <b data-share="economic"></b></span></div>
-<div class="bubble-mix-bar" aria-hidden="true"><i data-bar="technical"></i><i data-bar="economic"></i></div>
-</div>
-<p id="passed" role="status" hidden><span class="en">Checkpoint reached. Review the signals below.</span><span class="zh" lang="zh-Hans">观察点已到，请复核下方信号。</span></p>
-<p><time id="checkpoint" datetime="2027-03-20T09:00:00+08:00"><span class="en">20 Mar 2027, 09:00 Beijing</span><span class="zh" lang="zh-Hans">2027 年 3 月 20 日 09:00 · 北京时间</span></time></p>
-<p><a class="checkpoint-signals" href="#forecasts"><span class="en">See charts &amp; forecasts ↘</span><span class="zh" lang="zh-Hans">看图表与预测 ↘</span></a></p>
-<details class="clock-method"><summary><span class="en">Countdown method</span><span class="zh" lang="zh-Hans">倒计时怎么算？</span></summary>
-<div id="bubble-details" hidden>
-<p><span class="en">Target = round((technical UTC timestamp × technical weight + economic UTC timestamp × economic weight) ÷ 100), in milliseconds. The clock rounds the remaining time up to whole seconds. Only the display changes with your time zone.</span><span class="zh" lang="zh-Hans">综合时点＝（技术面 UTC 时间戳 × 技术权重＋经济面 UTC 时间戳 × 经济权重）÷ 100，四舍五入到毫秒。剩余时间向上取整到秒。时区只改变显示，不改变剩余时间。</span></p>
-<p id="bubble-formula" class="bubble-formula"></p><p id="bubble-method"></p><ol id="bubble-tracks"></ol><p id="bubble-as-of"></p><div id="bubble-sources" class="clock-sources"></div></div>
-<div id="bubble-fallback"><p><span class="en">An editorial checkpoint, not a crash date. We can compare the big cloud companies’ annual guidance and NVIDIA’s supply outlook after GTC ends on March 18.</span><span class="zh" lang="zh-Hans">这是复盘时间，不是崩盘日。等大厂年报和 2027 年支出指引，再结合 3 月 18 日结束的 GTC 看算力供需。</span></p>
-<ol><li><span class="en">Do at least two of Alphabet, Amazon, Microsoft and Meta cut comparable infrastructure plans?</span><span class="zh" lang="zh-Hans">谷歌、亚马逊、微软、Meta 中，是否至少两家下调同口径的基础设施支出计划？</span></li>
-<li><span class="en">Do cloud growth and margins weaken as depreciation rises?</span><span class="zh" lang="zh-Hans">折旧上升的同时，云业务增速和利润率是否都走弱？</span></li>
-<li><span class="en">Does NVIDIA report weaker data-center demand?</span><span class="zh" lang="zh-Hans">英伟达是否披露数据中心需求走弱？</span></li></ol>
-<div class="clock-sources"><a href="https://www.nvidia.com/gtc/events/">GTC</a><a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx">Alphabet</a><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA</a></div></div></details>
+<p id="passed" role="status" hidden><span class="en">Review time reached. Check the official releases; missing figures stay pending.</span><span class="zh" lang="zh-Hans">验收时间已到。以官方数据核对；数据未齐则仍待验证。</span></p>
+<p><time id="checkpoint" datetime="2027-12-31T21:00:00+08:00"><span class="en">31 Dec 2027, 21:00 Beijing</span><span class="zh" lang="zh-Hans">2027 年 12 月 31 日 21:00 · 北京时间</span></time></p>
+<p><a class="checkpoint-signals" href="#forecasts"><span class="en">Read the prediction and its scoring rule ↘</span><span class="zh" lang="zh-Hans">看预测与验收标准 ↘</span></a></p>
+<details class="clock-method"><summary><span class="en">What are we counting down to?</span><span class="zh" lang="zh-Hans">倒计时到哪一天？</span></summary>
+<div id="bubble-details" hidden><p id="bubble-method"></p><ol id="bubble-tracks"></ol><p id="bubble-as-of"></p><div id="bubble-sources" class="clock-sources"></div></div>
+<div id="bubble-fallback"><p><span class="en">We review our 2027 Q3 prediction on December 31: U.S. private data center construction rises at least 30% year over year, and nonfarm labor productivity rises less than 3%. Both must hold. Missing data leaves the call pending.</span><span class="zh" lang="zh-Hans">12 月 31 日验收三季度预测：美国私人数据中心建设支出同比至少涨 30%，非农商业劳动生产率同比低于 3%。两项都达到才算命中，数据未齐则待验证。</span></p></div>
+</details>
 <details id="bubble-history" class="clock-method" hidden>
 <summary><span class="en">Countdown revision history</span><span class="zh" lang="zh-Hans">倒计时变更记录</span></summary>
 <ol id="bubble-history-list" class="bubble-history-list"></ol>

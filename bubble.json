@@ -1,42 +1,49 @@
 {
-  "schemaVersion": 1,
-  "asOf": "2026-11-26T00:00:00+08:00",
-  "tracks": {
-    "technical": {
-      "weight": 50,
-      "target": "2027-03-20T09:00:00+08:00",
+  "schemaVersion": 2,
+  "asOf": "2026-12-21T20:29:24+08:00",
+  "target": "2027-12-31T21:00:00+08:00",
+  "forecastId": "scaling-low-2027q3-buildout-productivity",
+  "period": "2027-Q3",
+  "method": {
+    "en": "The clock counts to the scheduled review of our 2027 Q3 forecast, not a market event. Use the official figures available by then. If either series is unavailable, the call stays pending.",
+    "zh": "倒计时指向 2027 年三季度预测的验收时间，不指向市场拐点。以届时公布的官方数据为准；任一数据未发布，仍标待验证。"
+  },
+  "criteria": [
+    {
+      "label": {
+        "en": "U.S. private data center construction: ≥30% year over year",
+        "zh": "美国私人数据中心建设支出：同比 ≥30%"
+      },
       "summary": {
-        "en": "Review inference performance, cost and supply signals after NVIDIA GTC ends on March 18.",
-        "zh": "英伟达 GTC 于 3 月 18 日闭幕后，复核推理性能、成本与供给信号。"
+        "en": "Compare the July–September means of nominal, seasonally adjusted annual rates.",
+        "zh": "比较两年 7–9 月名义季调折年率的均值。"
       }
     },
-    "economic": {
-      "weight": 50,
-      "target": "2027-05-15T09:00:00+08:00",
+    {
+      "label": {
+        "en": "U.S. nonfarm business labor productivity: <3% year over year",
+        "zh": "美国非农商业劳动生产率：同比 <3%"
+      },
       "summary": {
-        "en": "Recheck hyperscaler capex, cloud profitability and cash flow after the first calendar-quarter reporting window. May 15 includes an editorial buffer beyond the usual 40-day SEC deadline for accelerated filers.",
-        "zh": "一季度披露窗口过后，复核云厂商资本开支、云业务利润和现金流。5 月 15 日是在 SEC 对加速申报企业通常适用的 40 天期限外留出的编辑部缓冲。"
+        "en": "Compare the official Q3 output-per-hour index with the same quarter a year earlier.",
+        "zh": "用官方每小时产出指数比较两年第三季度。"
       }
     }
-  },
-  "method": {
-    "en": "Weighted mean of the two checkpoint timestamps. Equal editorial weights reflect no verified reason to give either track more weight. This is a review date, not a crash forecast.",
-    "zh": "综合时点＝技术观察时点 × 技术权重 ＋ 经济观察时点 × 经济权重。暂无足够证据给任一轨更高权重，初始各占一半。这是复盘时点，不是崩盘预测。"
-  },
+  ],
   "sources": [
     {
       "label": {
-        "en": "NVIDIA GTC | Conference dates",
-        "zh": "英伟达 GTC｜会议日期"
+        "en": "Census · Construction",
+        "zh": "美国人口普查局｜建设支出"
       },
-      "url": "https://www.nvidia.com/gtc/faq/"
+      "url": "https://www.census.gov/construction/c30/historical_data.html"
     },
     {
       "label": {
-        "en": "SEC | Form 10-Q filing deadlines",
-        "zh": "美国证交会｜10-Q 季报时限"
+        "en": "BLS · OPHNFB",
+        "zh": "美国劳工统计局｜OPHNFB"
       },
-      "url": "https://www.sec.gov/about/forms/form10-q.pdf"
+      "url": "https://fred.stlouisfed.org/series/OPHNFB"
     }
   ],
   "history": [
@@ -75,13 +82,38 @@
         "zh": "从固定观察点改为技术面、经济面各占 50% 的加权观察点。"
       },
       "url": "https://github.com/Easonyesheng/scaling-low/commit/446be50c951f7bf3da8aa6236315a970c110cc9d"
+    },
+    {
+      "changedAt": "2026-11-26T08:29:36Z",
+      "note": {
+        "en": "Published the calculation and revision history. Dates now use the browser’s time zone; the target instant did not change.",
+        "zh": "公开计算公式和变更历史，日期改按浏览器时区显示，目标时刻不变。"
+      },
+      "tracks": {
+        "technical": {
+          "weight": 50,
+          "target": "2027-03-20T09:00:00+08:00",
+          "summary": {
+            "en": "Review inference performance, cost and supply signals after NVIDIA GTC ends on March 18.",
+            "zh": "英伟达 GTC 于 3 月 18 日闭幕后，复核推理性能、成本与供给信号。"
+          }
+        },
+        "economic": {
+          "weight": 50,
+          "target": "2027-05-15T09:00:00+08:00",
+          "summary": {
+            "en": "Recheck hyperscaler capex, cloud profitability and cash flow after the first calendar-quarter reporting window. May 15 includes an editorial buffer beyond the usual 40-day SEC deadline for accelerated filers.",
+            "zh": "一季度披露窗口过后，复核云厂商资本开支、云业务利润和现金流。5 月 15 日是在 SEC 对加速申报企业通常适用的 40 天期限外留出的编辑部缓冲。"
+          }
+        }
+      }
     }
   ],
   "revision": {
-    "changedAt": "2026-11-26T08:29:36Z",
+    "changedAt": "2026-12-21T12:31:05Z",
     "note": {
-      "en": "Published the calculation and revision history. Dates now use the browser’s time zone; the target instant did not change.",
-      "zh": "公开计算公式和变更历史，日期改按浏览器时区显示，目标时刻不变。"
+      "en": "Replaced the weighted spring checkpoint with the fixed review date for the first published Scaling Low forecast. The forecast period and thresholds did not change.",
+      "zh": "将春季加权复盘时点改为首条 Scaling Low 预测的固定验收日。预测季度和两条门槛不变。"
     }
   }
 }
