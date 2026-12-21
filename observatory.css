@@ -78,3 +78,6 @@
 @media(prefers-reduced-motion:no-preference){.sl .obs-card{transition:background-color .16s,border-color .16s}}
 
 .sl .checkpoint .checkpoint-signals{display:inline-block;color:#ffd4b5;text-decoration:underline;text-underline-offset:.2em}
+
+.sl footer .site-citation{display:block;margin-top:.8rem;padding-top:.75rem;border-top:1px solid #755763;color:#d6c1c1;line-height:1.55;font-size:.76rem}
+.sl footer .site-citation a{text-decoration:underline;text-underline-offset:.2em}

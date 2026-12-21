@@ -196,9 +196,8 @@
     if(c.credit)link(credit,'Epoch AI · CC BY',c.credit);
     if(c.directFrom)el(source,'p',{},enzh('From '+c.directFrom+', readings were cross-checked with the original provider.','自 '+c.directFrom+' 起，数据与原始发布方核对。'));
     const provenance=el(source,'p',{class:'obs-provenance'});
-    el(provenance,'span',{},enzh('Historical compilation: ','历史数据整理参考：'));
-    link(provenance,'Singularity Index · Will DePue','https://singularity-index.org/?chart='+encodeURIComponent(c.id));
-    el(provenance,'span',{},enzh(' · Redrawn by Scaling Low. Annotated estimates, partial periods and methodology breaks are not treated as observations for our forecast.',' · 由 Scaling Low 重绘。标有估算或未完周期的点不作为本站预测的实测输入。'));
+    el(provenance,'a',{href:'#data-citation'},enzh('Historical data citation','历史数据引用'));
+    el(provenance,'span',{},enzh(' · Estimates and partial periods are not used as observations for our forecast.',' · 标有估算或未完周期的点不作为本站预测的实测输入。'));
     control();updatePlot();
   }
   function subjects(){
