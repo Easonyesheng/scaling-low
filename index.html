@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#110d0b"><title>Scaling Low | AI 风险与叙事核查</title><meta name="description" content="AI risk, claim checks, and the evidence behind the headlines.">
-<link rel="stylesheet" href="style.css?v=risk-console-01"><link rel="stylesheet" href="signals.css?v=1"><script src="signals.js?v=1" defer></script><script src="script.js?v=risk-console-02"></script><script src="atlas.js?v=risk-console-01" defer></script>
+<link rel="stylesheet" href="style.css?v=risk-console-01"><link rel="stylesheet" href="observatory.css?v=1"><script src="observatory.js?v=1" defer></script><script src="script.js?v=risk-console-02"></script><script src="atlas.js?v=risk-console-01" defer></script>
 </head><body id="top">
 <canvas id="world-scene" aria-hidden="true"></canvas>
 <input id="signal-pause" type="checkbox" aria-label="Pause background motion" data-en-label="Pause background motion" data-zh-label="暂停背景动效">
@@ -78,208 +78,40 @@
 </details>
 </section></div>
 <div class="coverfoot"><a class="cover-link" href="#news"><span class="en">Read the risk feed</span><span class="zh" lang="zh-Hans">进入情报流</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 5l14 14m0-9v9h-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/></svg></span></a><p><span class="en">Research · 2020</span><span class="zh" lang="zh-Hans">研究 · 2020</span>　/　<a href="https://arxiv.org/abs/2001.08361">Kaplan et al.</a></p></div></div></section>
-<section class="wrap section signals" id="forecasts" tabindex="-1" aria-labelledby="signals-title">
-<div class="meta"><i></i><span class="en">The evidence desk</span><span class="zh" lang="zh-Hans">数据观察室</span></div>
-<h2 id="signals-title"><span class="en">Charts &amp; forecasts</span><span class="zh" lang="zh-Hans">图表与预测</span></h2>
-<p class="signals-dek"><span class="en">The buildout, the output, and the jobs. Do they actually move together?</span><span class="zh" lang="zh-Hans">机房在建，效率和招聘跟上了吗？</span></p>
-<p class="signals-intro"><span class="en">Three indicators selected with the <a href="https://singularity-index.org/">Singularity Index</a> as a guide. Scaling Low redraws the series from public statistics and tests its own short-term projections. The 2022 marker is a date, not a causal claim.</span><span class="zh" lang="zh-Hans">以 <a href="https://singularity-index.org/">Singularity Index</a> 为选题索引，Scaling Low 用公开统计重绘三条曲线，并独立回测短期外推。2022 年的标记只是时间参照，不说明因果。</span></p>
-<div id="signals-controls" class="signals-controls" hidden>
- <div role="group" aria-label="Chart history" data-en-label="Chart history" data-zh-label="图表历史区间">
-  <button type="button" data-signal-years="5" aria-pressed="true"><span class="en">5 years</span><span class="zh" lang="zh-Hans">近 5 年</span></button>
-  <button type="button" data-signal-years="10" aria-pressed="false"><span class="en">10 years</span><span class="zh" lang="zh-Hans">近 10 年</span></button>
-  <button type="button" data-signal-years="0" aria-pressed="false"><span class="en">All</span><span class="zh" lang="zh-Hans">全部</span></button>
- </div>
- <label><input type="checkbox" id="signals-forward" checked><span class="en">Show 12-month paths</span><span class="zh" lang="zh-Hans">显示未来 12 个月情景</span></label>
+<section class="wrap section observatory" id="forecasts" tabindex="-1" aria-labelledby="obs-title">
+<header class="obs-heading"><div>
+<p class="obs-kicker"><i></i><span class="en">Scaling Low · Data Observatory</span><span class="zh" lang="zh-Hans">Scaling Low · 数据观测台</span></p>
+<h2 id="obs-title"><span class="en">Follow the curves.</span><span class="zh" lang="zh-Hans">看曲线，别看口号。</span></h2>
+<p><span class="en">From compute and model scores to jobs and productivity. One place to see what actually moved, and what didn’t.</span><span class="zh" lang="zh-Hans">从算力和模型成绩，到招聘与生产率。哪些真变了，哪些只是喊得更响？</span></p>
+</div><p class="obs-count"><b id="obs-inventory">140</b><span class="en">charts · 12 subjects</span><span class="zh" lang="zh-Hans">张图 · 12 个主题</span></p></header>
+<article class="obs-call" aria-labelledby="obs-call-title">
+<header><div><p class="obs-kicker"><i></i><span class="en">The Scaling Low forecast / 01</span><span class="zh" lang="zh-Hans">Scaling Low 预测 / 01</span></p><h3 id="obs-call-title"><span class="en">More concrete, not a productivity boom.</span><span class="zh" lang="zh-Hans">机房继续猛建，生产率不会一起起飞。</span></h3></div><span class="obs-stamp"><span class="en">Target: 2027 Q3</span><span class="zh" lang="zh-Hans">验证期：2027 年第三季度</span></span></header>
+<div class="obs-targets">
+ <div><b>≥30%</b><p><span class="en">U.S. private data center construction, nominal year over year</span><span class="zh" lang="zh-Hans">美国私人数据中心建设支出，名义同比</span></p><small><span class="en">2026 Q3: +81.5% · recent-trend baseline: +63.9%</span><span class="zh" lang="zh-Hans">2026 Q3 实值 +81.5% · 近期趋势基线 +63.9%</span></small></div>
+ <div><b>&lt;3%</b><p><span class="en">U.S. nonfarm business output per hour, year over year</span><span class="zh" lang="zh-Hans">美国非农商业劳动生产率，同比</span></p><small><span class="en">2026 Q3: +2.39% · recent-trend baseline: +2.62%</span><span class="zh" lang="zh-Hans">2026 Q3 实值 +2.39% · 近期趋势基线 +2.62%</span></small></div>
 </div>
-<div class="signals-legend" id="signals-legend" hidden>
- <span><i></i><span class="en">Published series</span><span class="zh" lang="zh-Hans">已发布数据</span></span>
- <span data-forward-key><i class="trend"></i><span class="en">Recent trend</span><span class="zh" lang="zh-Hans">趋势延续</span></span>
- <span data-forward-key><i class="flat"></i><span class="en">No change</span><span class="zh" lang="zh-Hans">维持现值</span></span>
-</div>
-<p id="signals-status" role="status" aria-live="polite" hidden></p>
-<div class="signals-grid" id="signals-grid">
- <article data-signal="construction"><h3><span class="en">Data center construction</span><span class="zh" lang="zh-Hans">数据中心建设支出</span></h3><p class="signal-note"><span class="en">U.S. private construction, excluding servers and other IT equipment.</span><span class="zh" lang="zh-Hans">美国私人部门建造支出，不含服务器等 IT 设备。</span></p><div data-signal-plot hidden></div><p class="signal-source"><a href="https://www.census.gov/construction/c30/historical_data.html">U.S. Census Bureau</a><a href="https://singularity-index.org/?chart=pdf74">Singularity Index ↗</a></p></article>
- <article data-signal="productivity"><h3><span class="en">Labor productivity</span><span class="zh" lang="zh-Hans">劳动生产率</span></h3><p class="signal-note"><span class="en">Output per hour in U.S. nonfarm business, not a measure of AI alone.</span><span class="zh" lang="zh-Hans">美国非农商业每小时产出，不单独衡量 AI。</span></p><div data-signal-plot hidden></div><p class="signal-source"><a href="https://fred.stlouisfed.org/series/OPHNFB">BLS / FRED</a><a href="https://singularity-index.org/?chart=ophnfb">Singularity Index ↗</a></p></article>
- <article data-signal="hiring"><h3><span class="en">Hiring rate</span><span class="zh" lang="zh-Hans">招聘率</span></h3><p class="signal-note"><span class="en">U.S. nonfarm hires as a share of employment, not job postings or AI layoffs.</span><span class="zh" lang="zh-Hans">美国非农新入职人数占就业人数的比重，不是职位发布量或 AI 裁员率。</span></p><div data-signal-plot hidden></div><p class="signal-source"><a href="https://fred.stlouisfed.org/series/JTSHIR">BLS / FRED</a><a href="https://singularity-index.org/?chart=null_hire">Singularity Index ↗</a></p></article>
-</div>
-<details class="signals-method"><summary><span class="en">How the paths and backtests work</span><span class="zh" lang="zh-Hans">情景怎么推？如何回测？</span></summary>
-<p><span class="en">For each 12-month projection, use the median year-over-year change over the preceding three years of reported periods: relative change for spending and productivity, percentage points for hiring. Apply it to the latest reading; the other path holds that reading fixed. Future segments connect the two endpoints for display; they are not monthly estimates or probability bands.</span><span class="zh" lang="zh-Hans">预测终点取过去三年各期同比变化的中位数，施加于最新值：建设支出和生产率用相对变化，招聘率用百分点。另画一条现值不变的参照线。未来线段只连起点和终点，不是逐月预测，也不是概率区间。</span></p>
-<p><span class="en">Backtest: at each historical cutoff on or after January 2020, predict 12 months ahead using only observations dated on or before the cutoff, where a later reading exists. Compare mean absolute errors on the same dates. This uses today’s revised history, not real-time data vintages. An extrapolation is not a crash date or an estimate of AI’s impact.</span><span class="zh" lang="zh-Hans">回测取 2020 年 1 月以来每个有一年后实值的历史时点，只用截至该时点的观测期拟合，两种方法在相同日期比较平均绝对误差。这里使用当前修订后的历史数据，不能当作当时就能做到的预测。外推不是崩盘日期，也不估计 AI 的影响。</span></p>
-<p><a href="signals.json"><span class="en">Data snapshot (JSON)</span><span class="zh" lang="zh-Hans">数据快照（JSON）</span></a> · <a href="https://github.com/macrogrants/singularity-index/blob/main/METHODOLOGY.md"><span class="en">Singularity Index methodology</span><span class="zh" lang="zh-Hans">Singularity Index 方法</span></a></p></details>
-<noscript><p class="en">Enable JavaScript to view the charts, or open the sources above.</p><p class="zh" lang="zh-Hans">启用 JavaScript 查看图表，或打开上方原始来源。</p></noscript>
-<!-- signals-catalog:start -->
-<details class="signals-catalog" id="index-catalog">
-<summary><span class="en">Browse all 140 Singularity Index charts</span><span class="zh" lang="zh-Hans">浏览 Singularity Index 全部 140 张图</span></summary>
-<p class="signals-intro"><span class="en">The directory links to the original interactive charts. Search by the original English chart title or either language’s topic names.</span><span class="zh" lang="zh-Hans">目录直达原站交互图。可搜英文原图名，或用中英文主题名筛选。</span> <a href="https://github.com/macrogrants/singularity-index">Catalog source ↗</a></p>
-<div class="signals-catalog-search" hidden><label for="index-catalog-search"><span class="en">Find a chart</span><span class="zh" lang="zh-Hans">查找图表</span></label><input id="index-catalog-search" type="search" autocomplete="off" maxlength="160"><span id="index-catalog-count" aria-live="polite"></span></div>
-<div class="signals-catalog-grid">
-<section class="signals-catalog-group" data-group="AI use and adoption AI 使用与普及"><h3><span class="en">AI use and adoption</span><span class="zh" lang="zh-Hans">AI 使用与普及</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=review_258">ChatGPT weekly active users</a></li>
-<li><a href="https://singularity-index.org/?chart=usage_gemini">Gemini app monthly active users</a></li>
-<li><a href="https://singularity-index.org/?chart=master_300">Industrial robots installed worldwide</a></li>
-<li><a href="https://singularity-index.org/?chart=review_115">Monthly OpenRouter tokens · top 50 models</a></li>
-<li><a href="https://singularity-index.org/?chart=master_114">Monthly tokens across Google products and APIs</a></li>
-<li><a href="https://singularity-index.org/?chart=master_269">Ramp customers paying for AI</a></li>
-<li><a href="https://singularity-index.org/?chart=master_358">Registered .ai domains · estimates</a></li>
-<li><a href="https://singularity-index.org/?chart=review_uk">UK undergraduates reporting AI use</a></li>
-<li><a href="https://singularity-index.org/?chart=review_265">US workers using generative AI</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf28">Waymo paid rides per week</a></li>
-<li><a href="https://singularity-index.org/?chart=review_273">Work hours assisted by generative AI</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="AI evaluations AI 能力评估"><h3><span class="en">AI evaluations</span><span class="zh" lang="zh-Hans">AI 能力评估</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=sw_eval_apex_agents">APEX-Agents · professional tasks on the first try</a></li>
-<li><a href="https://singularity-index.org/?chart=master_124">ARC-AGI-2 · best puzzle score</a></li>
-<li><a href="https://singularity-index.org/?chart=master_128">Epoch Capabilities Index · best model</a></li>
-<li><a href="https://singularity-index.org/?chart=master_127">FrontierMath · Tier 4</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_eval_gpqa_diamond">GPQA Diamond · graduate science</a></li>
-<li><a href="https://singularity-index.org/?chart=master_130">Humanity’s Last Exam · best accuracy</a></li>
-<li><a href="https://singularity-index.org/?chart=master_125">METR 1.1 · task length at 50% success (historical)</a></li>
-<li><a href="https://singularity-index.org/?chart=master_133">METR 1.1 · task length at 80% success (historical)</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_eval_mirrorcode">MirrorCode · recreating program behavior</a></li>
-<li><a href="https://singularity-index.org/?chart=master_131">OSWorld · computer tasks completed</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_eval_proofbench">ProofBench · formally checked math proofs</a></li>
-<li><a href="https://singularity-index.org/?chart=master_134">Remote Labor Index · accepted projects</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_eval_scicode">SciCode · scientific programming</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_eval_simpleqa_verified">SimpleQA Verified · factual answers</a></li>
-<li><a href="https://singularity-index.org/?chart=master_141">SWE-bench Verified · issues resolved</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_eval_terminal_bench">Terminal-Bench 2.0 · command-line tasks</a></li>
-<li><a href="https://singularity-index.org/?chart=master_142">US vs. China · model score gap</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Computing and energy 算力与能源"><h3><span class="en">Computing and energy</span><span class="zh" lang="zh-Hans">算力与能源</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=review_70">AI data centers · estimated power capacity in GW</a></li>
-<li><a href="https://singularity-index.org/?chart=master_51">Capital spending at four hyperscalers</a></li>
-<li><a href="https://singularity-index.org/?chart=series_84">Global semiconductor sales</a></li>
-<li><a href="https://singularity-index.org/?chart=master_68">Largest estimated AI training run</a></li>
-<li><a href="https://singularity-index.org/?chart=master_119">Lowest cost to reach 70% on GPQA</a></li>
-<li><a href="https://singularity-index.org/?chart=master_64">Nvidia data center revenue</a></li>
-<li><a href="https://singularity-index.org/?chart=master_85">Peak FP32 performance per watt · CPUs and GPUs</a></li>
-<li><a href="https://singularity-index.org/?chart=master_66">Tracked AI chip sales · H100 equivalents</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf76">TSMC monthly revenue</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf74">US data center construction spending</a></li>
-<li><a href="https://singularity-index.org/?chart=master_104">US electricity generation</a></li>
-<li><a href="https://singularity-index.org/?chart=master_57">US investment in IT equipment and software</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Software development 软件开发"><h3><span class="en">Software development</span><span class="zh" lang="zh-Hans">软件开发</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=usage_cli">Coding agent downloads · median day on npm</a></li>
-<li><a href="https://singularity-index.org/?chart=launchedMonthly">Google Play app launches</a></li>
-<li><a href="https://singularity-index.org/?chart=cve_published_fixedcna">Monthly CVE publications · 98 issuers</a></li>
-<li><a href="https://singularity-index.org/?chart=mozilla_bugs_share_fixed_within_30d">Mozilla bugs fixed within 30 days</a></li>
-<li><a href="https://singularity-index.org/?chart=obs_npm">npm package downloads per day</a></li>
-<li><a href="https://singularity-index.org/?chart=php">PHP packages added</a></li>
-<li><a href="https://singularity-index.org/?chart=gh_global">Public GitHub pushes worldwide</a></li>
-<li><a href="https://singularity-index.org/?chart=showhn_all">Show HN submissions</a></li>
-<li><a href="https://singularity-index.org/?chart=se_stackoverflow_q">Stack Overflow questions</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Research and publishing 科研与出版"><h3><span class="en">Research and publishing</span><span class="zh" lang="zh-Hans">科研与出版</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=arxiv_total">All arXiv submissions</a></li>
-<li><a href="https://singularity-index.org/?chart=arxiv_cs_q">arXiv · Computer science</a></li>
-<li><a href="https://singularity-index.org/?chart=arxiv_math_q">arXiv · Mathematics</a></li>
-<li><a href="https://singularity-index.org/?chart=biorxiv_new_m">Biology preprints on bioRxiv</a></li>
-<li><a href="https://singularity-index.org/?chart=review_382">“Delve” in PubMed titles and abstracts</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_erdos">Erdős problems resolved · cumulative</a></li>
-<li><a href="https://singularity-index.org/?chart=millennium_solved">Millennium problems with proof claims</a></li>
-<li><a href="https://singularity-index.org/?chart=review_282">NeurIPS research paper submissions</a></li>
-<li><a href="https://singularity-index.org/?chart=candidate98">Papers mentioning ChatGPT in acknowledgments</a></li>
-<li><a href="https://singularity-index.org/?chart=obs_solo">Research articles with one listed author</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Jobs and pay 就业与薪酬"><h3><span class="en">Jobs and pay</span><span class="zh" lang="zh-Hans">就业与薪酬</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=qcew_5412">Accounting, tax and payroll · US payroll jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf27">Applications per hire at Ashby employers</a></li>
-<li><a href="https://singularity-index.org/?chart=ces6054150001">Computer systems design jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=qcew_541511">Custom software development · US payroll jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=master_250">Customer service jobs · ages 22–25 · ADP</a></li>
-<li><a href="https://singularity-index.org/?chart=qcew_561410">Document preparation · US payroll jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=cps_exposure_gap">Employment growth gap by AI exposure · ages 22–25</a></li>
-<li><a href="https://singularity-index.org/?chart=obs_buyers">Fiverr · active buyers</a></li>
-<li><a href="https://singularity-index.org/?chart=qcew_541430">Graphic design · US payroll jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=pilot_india">Indian IT employees per dollar of revenue · FY2020 = 100</a></li>
-<li><a href="https://singularity-index.org/?chart=null_sectorlayoff">Layoffs in professional and business services</a></li>
-<li><a href="https://singularity-index.org/?chart=qcew_5411">Legal services · US payroll jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=nyfed_recentgrad_gap">Recent graduate unemployment gap</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf78">Share of announced US job cuts citing AI</a></li>
-<li><a href="https://singularity-index.org/?chart=master_243">Software developer jobs · ages 22–25 · ADP</a></li>
-<li><a href="https://singularity-index.org/?chart=indeed_software_rel">Software job postings vs. all postings</a></li>
-<li><a href="https://singularity-index.org/?chart=series_334">Unemployment gap · college vs. high school</a></li>
-<li><a href="https://singularity-index.org/?chart=ces6056140001">US business support jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=null_prime">US employment rate · ages 25–54</a></li>
-<li><a href="https://singularity-index.org/?chart=series_319">US film and sound recording jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=series_274">US hourly compensation after inflation</a></li>
-<li><a href="https://singularity-index.org/?chart=series_322">US information sector job openings</a></li>
-<li><a href="https://singularity-index.org/?chart=master_248">US labor force participation</a></li>
-<li><a href="https://singularity-index.org/?chart=master_232">US labor share of output · 2017 = 100</a></li>
-<li><a href="https://singularity-index.org/?chart=null_hire">US monthly hiring rate</a></li>
-<li><a href="https://singularity-index.org/?chart=null_layoff">US monthly layoff rate</a></li>
-<li><a href="https://singularity-index.org/?chart=null_week">US professional and business services workweek</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_young_devs">US software developers · ages 20–24</a></li>
-<li><a href="https://singularity-index.org/?chart=series_313">US temporary help services jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=wild-translation">US translation industry jobs</a></li>
-<li><a href="https://singularity-index.org/?chart=master_242">US unemployment rate</a></li>
-<li><a href="https://singularity-index.org/?chart=master_344">US workers worried about job obsolescence</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Education 教育"><h3><span class="en">Education</span><span class="zh" lang="zh-Hans">教育</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=app">Common App submissions per applicant</a></li>
-<li><a href="https://singularity-index.org/?chart=obs_apshare">Computer science share of AP exams</a></li>
-<li><a href="https://singularity-index.org/?chart=obs_gcse">Computing exam entries · secondary schools in England</a></li>
-<li><a href="https://singularity-index.org/?chart=degree_cs">Computing share of US bachelor’s degrees</a></li>
-<li><a href="https://singularity-index.org/?chart=degree_assoc">US associate degrees in computing</a></li>
-<li><a href="https://singularity-index.org/?chart=nsc_cs_4y">US computer science enrollment · four-year</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf80">US construction trades enrollment</a></li>
-<li><a href="https://singularity-index.org/?chart=nsc_data_science_4y">US data science enrollment</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf14">US law school applicants</a></li>
-<li><a href="https://singularity-index.org/?chart=nsc_mechanical_eng_4y">US mechanical engineering enrollment</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Health 医疗健康"><h3><span class="en">Health</span><span class="zh" lang="zh-Hans">医疗健康</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=null_nrmp_radiology_share">Diagnostic radiology share of US residency positions</a></li>
-<li><a href="https://singularity-index.org/?chart=series_392">FDA authorizations for AI-enabled medical devices</a></li>
-<li><a href="https://singularity-index.org/?chart=master_290">Novel drugs approved by the FDA</a></li>
-<li><a href="https://singularity-index.org/?chart=null_uk_radiologists">UK radiology consultant staffing</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Law and public services 法律与公共服务"><h3><span class="en">Law and public services</span><span class="zh" lang="zh-Hans">法律与公共服务</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=series_473">AI mentions per 1,000 Federal Register documents</a></li>
-<li><a href="https://singularity-index.org/?chart=pilot_rulings">Court decisions involving AI errors per quarter</a></li>
-<li><a href="https://singularity-index.org/?chart=fjc_prose_share_nonprisoner">Federal civil cases with a self-represented plaintiff</a></li>
-<li><a href="https://singularity-index.org/?chart=ui_appeal_up_rate">Higher appeals per 100 unemployment decisions</a></li>
-<li><a href="https://singularity-index.org/?chart=null_tax">Self-prepared share of US e-filed tax returns</a></li>
-<li><a href="https://singularity-index.org/?chart=cfpb_credit_reporting">US credit reporting complaints</a></li>
-<li><a href="https://singularity-index.org/?chart=series_472">US lobbying filings mentioning artificial intelligence</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Economy and markets 经济与市场"><h3><span class="en">Economy and markets</span><span class="zh" lang="zh-Hans">经济与市场</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=review_2">AI share of global venture funding</a></li>
-<li><a href="https://singularity-index.org/?chart=gross_copper">Copper price · global benchmark</a></li>
-<li><a href="https://singularity-index.org/?chart=null_lawprice">Law firm prices after inflation</a></li>
-<li><a href="https://singularity-index.org/?chart=series_49">NVIDIA market value at year end</a></li>
-<li><a href="https://singularity-index.org/?chart=review_6">OpenAI · cumulative primary funding</a></li>
-<li><a href="https://singularity-index.org/?chart=review_3">OpenAI and Anthropic revenue run rate</a></li>
-<li><a href="https://singularity-index.org/?chart=saas_public_growth">Public SaaS companies · revenue growth</a></li>
-<li><a href="https://singularity-index.org/?chart=sf_value_multiple">San Francisco home values vs. US</a></li>
-<li><a href="https://singularity-index.org/?chart=null_taxprice">Tax preparation prices after inflation</a></li>
-<li><a href="https://singularity-index.org/?chart=ophnfb">US labor productivity</a></li>
-<li><a href="https://singularity-index.org/?chart=pdf74_compare">US office construction spending</a></li>
-<li><a href="https://singularity-index.org/?chart=invest_private">US private investment in R&amp;D</a></li>
-<li><a href="https://singularity-index.org/?chart=spf_prod10">US productivity growth expected over ten years</a></li>
-<li><a href="https://singularity-index.org/?chart=series_394">US R&amp;D investment as a share of GDP</a></li>
-<li><a href="https://singularity-index.org/?chart=master_217">US real GDP growth</a></li>
-<li><a href="https://singularity-index.org/?chart=spf_rgdp10">US real growth expected over ten years</a></li>
-<li><a href="https://singularity-index.org/?chart=series_301">US software investment prices</a></li>
-<li><a href="https://singularity-index.org/?chart=invest_WLDinvreal">World investment as a share of GDP</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Media and culture 媒体与文化"><h3><span class="en">Media and culture</span><span class="zh" lang="zh-Hans">媒体与文化</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=steam">Games released on Steam</a></li>
-<li><a href="https://singularity-index.org/?chart=candidate68">Steam releases disclosing AI content</a></li>
-</ul></section>
-<section class="signals-catalog-group" data-group="Web traffic and searches 网络流量与搜索"><h3><span class="en">Web traffic and searches</span><span class="zh" lang="zh-Hans">网络流量与搜索</span></h3><ul>
-<li><a href="https://singularity-index.org/?chart=se_english">English Language &amp; Usage · Stack Exchange</a></li>
-<li><a href="https://singularity-index.org/?chart=se_law">Law Stack Exchange questions</a></li>
-<li><a href="https://singularity-index.org/?chart=se_math_q">Mathematics · Stack Exchange</a></li>
-<li><a href="https://singularity-index.org/?chart=interest_rsi">Recursive self-improvement · Wikipedia views</a></li>
-<li><a href="https://singularity-index.org/?chart=interest_super">Superintelligence · Wikipedia views</a></li>
-<li><a href="https://singularity-index.org/?chart=master_412">Technological singularity · Wikipedia views</a></li>
-<li><a href="https://singularity-index.org/?chart=traffic_wikipedia">Wikipedia views · all editions</a></li>
-<li><a href="https://singularity-index.org/?chart=sw_search_girlfriend">Worldwide Google searches for “AI girlfriend”</a></li>
-</ul></section>
-</div>
+<p class="obs-call-foot"><span class="en">Both conditions must hold. Published Dec 21, 2026; to be scored against official releases.</span><span class="zh" lang="zh-Hans">两项都达到才算命中。发布于 2026-12-21，到期按官方数据验收。</span></p>
+<details><summary><span class="en">Method, official data, and how we score it</span><span class="zh" lang="zh-Hans">方法、原始数据与验收规则</span></summary>
+<p><span class="en">The reference rates are the medians of the 12 quarterly year-over-year changes through 2026 Q3. We set the construction threshold well below that reference to allow for a slowdown, and use 3% to distinguish materially faster productivity growth from its recent pace. These are editorial thresholds, not outputs from a causal model.</span><span class="zh" lang="zh-Hans">参考值取截至 2026 Q3 最近 12 个季度同比增幅的中位数。建设支出把门槛放到基线的约一半，为降速预留空间；生产率以 3% 区分与近期相近和明显提速。门槛是编辑判断，不是因果模型给出的结果。</span></p>
+<p><span class="en">At the Dec 31, 2027 review, compare Q3 with Q3 2026 using the latest vintages then available. For construction, use the July–September mean of the Census nominal, seasonally adjusted annual rates. For productivity, use BLS OPHNFB as published. If either rate fails its threshold, the call misses; if a release is missing, it stays pending. These are U.S. indicators, not a measure of AI’s causal effect.</span><span class="zh" lang="zh-Hans">2027-12-31 复核，以当日可用版本与 2026 Q3 同比。建设取人口普查局 7–9 月名义、季调折年值的均值；生产率用劳工统计局 OPHNFB。任一不达标即判失；缺数据则待验证。这两项都只看美国，不衡量 AI 的因果影响。</span></p>
+<p><a href="https://www.census.gov/construction/c30/historical_data.html">Census · Construction</a> <span aria-hidden="true">/</span> <a href="https://fred.stlouisfed.org/series/OPHNFB">BLS · OPHNFB</a></p>
 </details>
-<!-- signals-catalog:end -->
+</article>
+<section class="obs-explore" aria-labelledby="obs-explore-title">
+<div class="obs-explore-head"><div><p class="obs-kicker"><i></i><span class="en">The data library</span><span class="zh" lang="zh-Hans">站内图表库</span></p><h3 id="obs-explore-title"><span class="en">Explore the evidence</span><span class="zh" lang="zh-Hans">拨开噪声，看原始走势</span></h3></div>
+<label id="obs-search-wrap" hidden><span class="en">Find a chart</span><span class="zh" lang="zh-Hans">搜索图表</span><input type="search" id="obs-search" autocomplete="off" maxlength="120" placeholder="GPU / 就业 / GPQA"></label></div>
+<div id="obs-subjects" class="obs-subjects" role="group" aria-label="Chart subjects" data-en-label="Chart subjects" data-zh-label="选择图表主题" hidden></div>
+<p id="obs-status" role="status" aria-live="polite"><span class="en">Loading the chart library…</span><span class="zh" lang="zh-Hans">正在载入图表库…</span></p>
+<article id="obs-stage" class="obs-stage" hidden>
+<div class="obs-stage-top"><div><p id="obs-series-meta" class="obs-series-meta"></p><h4 id="obs-series-title"></h4></div><div id="obs-series-reading"></div></div>
+<div id="obs-plot-controls" class="obs-plot-controls"></div>
+<div id="obs-figure"></div><p id="obs-period-readout" aria-live="polite"></p>
+<details id="obs-sources"><summary><span class="en">Data source &amp; notes</span><span class="zh" lang="zh-Hans">数据与口径</span></summary><div id="obs-source-note"></div></details>
+</article>
+<div id="obs-grid" class="obs-grid"></div>
+<button id="obs-more" type="button" hidden></button>
+<noscript><p><span class="en">Enable JavaScript for the interactive plots.</span><span class="zh" lang="zh-Hans">启用 JavaScript 后可在本站查看交互图。</span></p></noscript>
+</section>
 </section>
 <section class="wrap section" id="news" tabindex="-1"><span id="factchecks" aria-hidden="true"></span><div class="meta"><i></i>01 &nbsp;/&nbsp; <span class="en">Source notebook</span><span class="zh" lang="zh-Hans">原始资料笔记</span></div><h2><span class="en">AI risk feed</span><span class="zh" lang="zh-Hans">AI 风险情报流</span></h2>
 <div class="filters enhanced" role="group" aria-label="Filter news by topic" data-en-label="Filter news by topic" data-zh-label="按主题筛选简讯"><button data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh" lang="zh-Hans">全部</span></button>

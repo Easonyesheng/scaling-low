@@ -1,0 +1,13 @@
+{
+  "id": "scaling-low-2027q3-buildout-productivity",
+  "issued": "2026-12-21",
+  "target": "2027-Q3",
+  "reviewOn": "2027-12-31",
+  "rule": "all",
+  "vintageRule": "Latest official releases available on review date; pending if either target quarter is missing.",
+  "basis": "Year-over-year change from the same quarter, in percent. Median of 12 historical quarter-over-quarter-year changes through Q3 2026 is the reference.",
+  "targets": [
+    {"id":"construction","compare":">=","percent":30,"latest":81.51963242569225,"baseline":63.862909274977724,"source":"https://www.census.gov/construction/c30/historical_data.html","aggregation":"July–September arithmetic mean of nominal seasonally adjusted annual rates"},
+    {"id":"productivity","compare":"<","percent":3,"latest":2.388167146588094,"baseline":2.620638596917446,"source":"https://fred.stlouisfed.org/series/OPHNFB","aggregation":"BLS nonfarm business output per hour index"}
+  ]
+}
