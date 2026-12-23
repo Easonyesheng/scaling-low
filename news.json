@@ -1817,6 +1817,31 @@
           "zh": "OpenAI 官方资讯"
         }
       }
+    },
+    {
+      "id": "deepmind-built-in-agent-security-oversight",
+      "date": "2026-12-22",
+      "topic": "governance",
+      "kind": "company",
+      "title": {
+        "en": "Google DeepMind assesses a built-in agent for real-time security oversight of AI agents",
+        "zh": "Google DeepMind 初评内置监督智能体：实时监督 AI 智能体的安全"
+      },
+      "summary": {
+        "en": "Google DeepMind describes its assessment of the built-in security oversight agent as preliminary.",
+        "zh": "Google DeepMind 表示，这次对内置安全监督智能体的评估仍属初步评估。"
+      },
+      "takeaway": {
+        "en": "The excerpt identifies what DeepMind assessed but gives no results showing how well the oversight worked.",
+        "zh": "摘要说明了评估对象，但未给出结果，无法据此判断监督效果。"
+      },
+      "source": {
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+        "label": {
+          "en": "Google DeepMind",
+          "zh": "谷歌 DeepMind 官方博客"
+        }
+      }
     }
   ]
 }
